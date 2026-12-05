@@ -363,7 +363,8 @@ Completed notes:
 
 Needs attention:
 
-- Replace sample projects and testimonials with real content in `src/content/local-content.ts`.
+- Add the remaining verified projects and replace placeholder testimonials in `src/content/local-content.ts`.
+- Add real project screenshots to `public/images/` and confirmed public website URLs when available.
 - Replace the placeholder resume/CV file before launch.
 
 ### Phase 6: Motion, Polish, and Interaction

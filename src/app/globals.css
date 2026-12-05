@@ -547,7 +547,7 @@ a {
     filter 260ms ease;
 }
 
-.group:hover .mockup-surface {
+.group:hover .mockup-surface:not(.mockup-surface--image) {
   transform: scale(1.015);
   filter: saturate(1.08);
 }
@@ -748,23 +748,6 @@ a {
 
 .cre8iq-faint-text {
   color: color-mix(in srgb, var(--foreground) 38%, transparent);
-}
-
-.cre8iq-edge-mask {
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 14%,
-    #000 86%,
-    transparent
-  );
 }
 
 @keyframes cre8iq-fade-up {

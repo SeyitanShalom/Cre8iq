@@ -20,6 +20,8 @@ export function ProjectGallery({ project }: ProjectGalleryProps) {
             visual={item.visual}
             imageUrl={item.imageUrl}
             imageAlt={item.imageAlt}
+            imageWidth={item.imageWidth}
+            imageHeight={item.imageHeight}
             compact
           />
           <div className="mt-5">

@@ -9,6 +9,8 @@ type ProjectVisualProps = {
   compact?: boolean;
   imageAlt?: string;
   imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   priority?: boolean;
   visual?: ProjectVisualType;
 };
@@ -20,22 +22,25 @@ export function ProjectVisual({
   compact = false,
   imageAlt,
   imageUrl,
+  imageWidth,
+  imageHeight,
   priority = false,
   visual = "website",
 }: ProjectVisualProps) {
   return (
     <div
       className={`group relative overflow-hidden rounded-lg border border-border bg-deep-navy text-pure-white ${
-        compact ? "min-h-56" : "min-h-[26rem]"
+        imageUrl ? "" : compact ? "min-h-56" : "min-h-[26rem]"
       }`}
       style={{ "--project-accent": accent } as CSSProperties}
     >
-      <div className="mockup-surface absolute inset-0">
-        {imageUrl ? (
+      {imageUrl ? (
+        <div className="mockup-surface mockup-surface--image relative w-full">
           <Image
             src={imageUrl}
             alt={imageAlt || title}
-            fill
+            width={imageWidth ?? 1920}
+            height={imageHeight ?? 1080}
             priority={priority}
             quality={85}
             sizes={
@@ -43,32 +48,34 @@ export function ProjectVisual({
                 ? "(min-width: 1024px) 38vw, 100vw"
                 : "(min-width: 1024px) 50vw, 100vw"
             }
-            className="object-cover"
+            className="block h-auto w-full"
           />
-        ) : (
-          <>
+        </div>
+      ) : (
+        <>
+          <div className="mockup-surface absolute inset-0">
             <div className="absolute inset-x-0 top-0 h-1 bg-[var(--project-accent)]" />
             <div className="cre8iq-mockup-grid absolute inset-0 opacity-20" />
             <div className="absolute inset-x-5 top-6">
               <VisualComposition visual={visual} compact={compact} />
             </div>
-          </>
-        )}
-      </div>
-      <div
-        className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-deep-navy via-deep-navy/90 to-transparent ${
-          compact ? "px-5 pb-5 pt-20" : "px-7 pb-7 pt-28"
-        }`}
-      >
-        <p className="text-sm font-semibold text-white/65">{category}</p>
-        <p
-          className={`mt-2 font-heading font-semibold leading-tight ${
-            compact ? "text-xl" : "text-3xl"
-          }`}
-        >
-          {title}
-        </p>
-      </div>
+          </div>
+          <div
+            className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t from-deep-navy via-deep-navy/90 to-transparent ${
+              compact ? "px-5 pb-5 pt-20" : "px-7 pb-7 pt-28"
+            }`}
+          >
+            <p className="text-sm font-semibold text-white/65">{category}</p>
+            <p
+              className={`mt-2 font-heading font-semibold leading-tight ${
+                compact ? "text-xl" : "text-3xl"
+              }`}
+            >
+              {title}
+            </p>
+          </div>
+        </>
+      )}
     </div>
   );
 }

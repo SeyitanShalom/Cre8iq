@@ -30,7 +30,7 @@ export type SiteService = {
 
 export const homepageStats: HomepageStat[] = [
   { value: "03", label: "Core creative disciplines" },
-  { value: "06", label: "Projects shaping the first portfolio archive" },
+  { value: "08", label: "Selected projects" },
   { value: "01", label: "Personal brand with a focused premium direction" },
 ];
 
@@ -173,6 +173,8 @@ export type ProjectGalleryItem = {
   visual: ProjectVisualType;
   imageUrl?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
 };
 
 export type CaseStudySection = {
@@ -194,6 +196,8 @@ export type PortfolioProject = {
   featured?: boolean;
   imageUrl?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   websiteUrl?: string;
   summary: string;
   overview: string;
@@ -225,7 +229,257 @@ export type PortfolioProject = {
 };
 
 
-export const sampleProjects: PortfolioProject[] = [
+export const portfolioProjects: PortfolioProject[] = [
+  {
+    title: "CrowdLog",
+    slug: "crowdlog",
+    websiteUrl: "https://crowdlog.netlify.app/",
+    category: "Web Development",
+    format: "Case study",
+    year: "2026",
+    client: "Personal Project",
+    role: "Full-Stack Development",
+    accent: "#00acb5",
+    visual: "web-application",
+    imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20180022.png",
+    imageAlt: "CrowdLog attendance workspace showing an event record table and saved events",
+    imageWidth: 1920,
+    imageHeight: 930,
+    summary:
+      "A configurable attendance platform that turns uploaded sheets into structured records through template-based setup, OCR extraction, and review workflows.",
+    overview:
+      "CrowdLog helps event owners create attendance templates for different kinds of events, upload attendance sheets, and review extracted records in one workspace.",
+    challenge:
+      "Attendance sheets vary between events. The system needs to support different fields without creating a separate database structure for every event, while keeping extracted values reviewable.",
+    direction:
+      "The app uses reusable event templates and fields, then connects document uploads, OCR extraction, editable record review, and owner or reviewer access in a single workflow.",
+    outcome:
+      "The current app supports template creation, sheet uploads, OCR-assisted extraction, editable review, event analytics, and CSV or Excel exports.",
+    services: ["Web Development"],
+    tools: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "NestJS",
+      "Prisma",
+      "Supabase",
+      "PostgreSQL",
+    ],
+    highlights: [
+      "Custom attendance templates with event-specific fields",
+      "PDF and image uploads with OCR-assisted extraction",
+      "Editable review workspace with owner and reviewer roles",
+    ],
+    goals: [
+      "Support different attendance formats without separate event schemas",
+      "Turn uploaded sheets into structured records for review",
+      "Give event teams role-based access to their records",
+    ],
+    metrics: [],
+    gallery: [
+      {
+        title: "Template Builder",
+        label: "01 / Event setup",
+        description:
+          "Event owners define reusable fields and validation rules for each attendance template.",
+        visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20175704.png",
+        imageAlt: "CrowdLog event setup form with attendance template options",
+        imageWidth: 1920,
+        imageHeight: 929,
+      },
+      {
+        title: "Document Review",
+        label: "02 / OCR workflow",
+        description:
+          "Uploaded sheets are processed into editable rows that event members can review and approve.",
+        visual: "dashboard",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20175949.png",
+        imageAlt: "CrowdLog OCR review workspace showing an uploaded attendance sheet and extracted records",
+        imageWidth: 1920,
+        imageHeight: 929,
+      },
+      {
+        title: "Team Workspace",
+        label: "03 / Access and reporting",
+        description:
+          "Owner and reviewer roles support team access, event progress, and record exports.",
+        visual: "dashboard",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20180108.png",
+        imageAlt: "CrowdLog attendance records workspace with editable participant details",
+        imageWidth: 1920,
+        imageHeight: 928,
+      },
+    ],
+    caseStudy: {
+      process: [
+        "Modelled attendance around events, reusable templates, fields, records, and record values.",
+        "Built event setup and document upload workflows.",
+        "Connected OCR extraction to editable record review.",
+        "Added event membership roles, analytics, and data exports.",
+      ],
+      solution:
+        "A full-stack attendance workspace that connects configurable event templates with document extraction and human review.",
+      results: [
+        "Event owners can define fields without a separate schema for each event.",
+        "Uploaded PDF and image sheets can move through OCR extraction into reviewable records.",
+        "Owners and reviewers can manage and review records through role-based access.",
+      ],
+      sections: [
+        {
+          title: "Flexible Attendance Templates",
+          description:
+            "Each event can define its own attendance fields while using the same underlying data model.",
+          points: [
+            "Custom fields and field types",
+            "Required fields and OCR aliases",
+            "Reusable event and template structure",
+          ],
+        },
+        {
+          title: "Extraction and Review",
+          description:
+            "OCR turns uploaded attendance sheets into rows that event members can inspect before approval.",
+          points: [
+            "PDF and image document uploads",
+            "OCR extraction with value checks",
+            "Editable review, approval, and rejection",
+          ],
+        },
+        {
+          title: "Event Team Workspace",
+          description:
+            "Event access and reporting are organized around owners and reviewers.",
+          points: [
+            "Owner and reviewer memberships",
+            "Review progress and event analytics",
+            "CSV and Excel record exports",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    title: "Bankers Cup",
+    slug: "bankers-cup",
+    websiteUrl: "https://www.akurebankerscup.com.ng/",
+    category: "Web Development",
+    format: "Case study",
+    year: "2026",
+    client: "Bankers Cup",
+    role: "Full-Stack Web Development",
+    accent: "#f5c84c",
+    visual: "web-application",
+    imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140132.png",
+    imageAlt: "Bankers Cup competition homepage with tournament fixtures and match information",
+    imageWidth: 1902,
+    imageHeight: 933,
+    summary:
+      "A competition website and organizer dashboard for a 14-team bankers' football tournament, bringing fixtures, match results, standings, news, and player stats together.",
+    overview:
+      "The site gives teams and supporters public access to competition information while giving organizers an authenticated dashboard to manage tournament records.",
+    challenge:
+      "Competition information spans teams, fixtures, match events, standings, and player statistics. The public pages and organizer tools need to use the same competition records.",
+    direction:
+      "A Next.js website pairs public competition pages with an authenticated admin dashboard. Supabase Postgres stores tournament data, Supabase Auth protects the admin account, and Supabase Storage holds team logos.",
+    outcome:
+      "Public pages cover teams, fixtures, match details, standings, news, and stats. Organizers manage teams, players, matches, events, and news through the dashboard, with standings and statistics calculated from match data.",
+    services: ["Web Development"],
+    tools: ["Next.js", "React", "Supabase", "PostgreSQL", "Tailwind CSS"],
+    highlights: [
+      "Public team, fixture, match, standings, news, and stats pages",
+      "Authenticated dashboard for managing competition records",
+      "Standings and player statistics calculated from match events",
+    ],
+    goals: [
+      "Make tournament information easy to browse publicly",
+      "Give organizers one place to maintain competition records",
+      "Keep standings and player statistics connected to match data",
+    ],
+    metrics: [],
+    gallery: [
+      {
+        title: "Competition Pages",
+        label: "01 / Public experience",
+        description:
+          "Public pages bring together tournament information for teams, fixtures, news, and match details.",
+        visual: "website",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140215.png",
+        imageAlt: "Bankers Cup teams page showing participating teams",
+        imageWidth: 1901,
+        imageHeight: 927,
+      },
+      {
+        title: "Fixture & Match Centre",
+        label: "02 / Match management",
+        description:
+          "Match records and events power scores, results, and match detail pages.",
+        visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140248.png",
+        imageAlt: "Bankers Cup fixtures page showing completed matches and results",
+        imageWidth: 1901,
+        imageHeight: 927,
+      },
+      {
+        title: "Standings & Player Stats",
+        label: "03 / Competition data",
+        description:
+          "Tournament rules and recorded match events feed the standings and player statistics.",
+        visual: "dashboard",
+        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140331.png",
+        imageAlt: "Bankers Cup player statistics page showing scorer, assist, and clean-sheet leaders",
+        imageWidth: 1900,
+        imageHeight: 927,
+      },
+    ],
+    caseStudy: {
+      process: [
+        "Structured the competition records for teams, players, matches, events, news, and statistics.",
+        "Built public routes for fixtures, standings, stats, news, teams, and match details.",
+        "Added an authenticated dashboard for organizers to manage tournament information.",
+        "Connected Supabase Postgres, Auth, and Storage to the website.",
+      ],
+      solution:
+        "A competition website and admin dashboard organized around the tournament's teams, matches, events, and public information.",
+      results: [
+        "Public pages cover teams, fixtures, match details, results, standings, news, and player statistics.",
+        "The admin console manages teams, players, matches, match events, and news.",
+        "Standings and statistics are calculated from match records and tournament rules.",
+      ],
+      sections: [
+        {
+          title: "Public Competition Pages",
+          description:
+            "Teams and supporters can browse the competition across dedicated pages for key tournament information.",
+          points: [
+            "Fixtures and match details",
+            "Standings and player statistics",
+            "Team profiles and competition news",
+          ],
+        },
+        {
+          title: "Organizer Dashboard",
+          description:
+            "An authenticated admin console gives organizers tools to maintain the competition records.",
+          points: [
+            "Team and player management",
+            "Match scores and event management",
+            "Competition news management",
+          ],
+        },
+        {
+          title: "Tournament Rules and Statistics",
+          description:
+            "Standings and player statistics are derived from recorded match data and the tournament's rules.",
+          points: [
+            "Group standings and knockout qualification",
+            "Goals, assists, and match events",
+            "Fair-play ranking for tied teams",
+          ],
+        },
+      ],
+    },
+  },
   {
     title: "AI-Powered Interview Platform",
     slug: "ai-interview-platform",
@@ -236,6 +490,10 @@ export const sampleProjects: PortfolioProject[] = [
     role: "Product Design and Full-Stack Development",
     accent: "#00acb5",
     visual: "web-application",
+    imageUrl: "/Projects%20Screenshots/Screenshot%20%28168%29.png",
+    imageAlt: "InterviewAI homepage introducing interview practice and company hiring workflows",
+    imageWidth: 1920,
+    imageHeight: 1080,
     summary:
       "An AI-powered interview platform that helps candidates practice interviews and enables companies to conduct and assess interviews.",
     overview:
@@ -261,25 +519,37 @@ export const sampleProjects: PortfolioProject[] = [
     metrics: [],
     gallery: [
       {
-        title: "Interview Experience",
+        title: "Practice Interview",
         label: "01 / Candidate flow",
         description:
-          "The interface for navigating interview preparation and interview sessions.",
+          "Candidates choose a role and session settings before starting an interview practice session.",
         visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Screenshot%20%28174%29.png",
+        imageAlt: "InterviewAI practice interview setup screen",
+        imageWidth: 1920,
+        imageHeight: 1080,
       },
       {
-        title: "Platform Dashboard",
-        label: "02 / User workspace",
+        title: "Assessment Report",
+        label: "02 / AI feedback",
         description:
-          "A structured workspace for accessing interviews and related activities.",
+          "Candidates review an overall assessment and rubric-based feedback after an interview.",
         visual: "dashboard",
+        imageUrl: "/Projects%20Screenshots/Screenshot%20%28177%29.png",
+        imageAlt: "InterviewAI assessment report with overall scoring and rubric feedback",
+        imageWidth: 1920,
+        imageHeight: 1080,
       },
       {
-        title: "Product Interface",
-        label: "03 / UI system",
+        title: "Company Application",
+        label: "03 / Company workflow",
         description:
-          "Reusable interface patterns and layouts for the platform.",
+          "Applicants submit their details through a company interview application form.",
         visual: "website",
+        imageUrl: "/Projects%20Screenshots/Screenshot%20%28178%29.png",
+        imageAlt: "InterviewAI company job application form",
+        imageWidth: 1920,
+        imageHeight: 1080,
       },
     ],
     caseStudy: {
@@ -803,11 +1073,11 @@ export const sampleProjects: PortfolioProject[] = [
 
 
 export const projectCategories = Array.from(
-  new Set(sampleProjects.map((project) => project.category)),
+  new Set(portfolioProjects.map((project) => project.category)),
 );
 
 export const projectServices = Array.from(
-  new Set(sampleProjects.flatMap((project) => project.services)),
+  new Set(portfolioProjects.flatMap((project) => project.services)),
 ).sort();
 
 export function getProjectCategories(projects: PortfolioProject[]) {
@@ -821,11 +1091,11 @@ export function getProjectServices(projects: PortfolioProject[]) {
 }
 
 export function getProjectBySlug(slug: string) {
-  return sampleProjects.find((project) => project.slug === slug);
+  return portfolioProjects.find((project) => project.slug === slug);
 }
 
 export function getRelatedProjects(project: PortfolioProject, count = 2) {
-  return sampleProjects
+  return portfolioProjects
     .filter((item) => item.slug !== project.slug)
     .sort((first, second) => {
       const firstScore =

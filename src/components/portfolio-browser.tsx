@@ -124,8 +124,8 @@ export function PortfolioBrowser({
               No projects match those filters yet.
             </h2>
             <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-              The local content files make this archive easy to expand. For
-              now, clear one filter to browse the current sample work.
+              The local content files make this archive easy to expand. Clear
+              one filter to browse the current projects.
             </p>
           </div>
         )}

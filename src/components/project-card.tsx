@@ -23,6 +23,8 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         visual={project.visual}
         imageUrl={project.imageUrl}
         imageAlt={project.imageAlt}
+        imageWidth={project.imageWidth}
+        imageHeight={project.imageHeight}
         priority={featured}
         compact={!featured}
       />

@@ -34,22 +34,11 @@ const processIcons = [SearchCheck, PencilRuler, Sparkles, PackageCheck];
 
 export function HomeExperience({ home }: HomeExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const marqueeRef = useRef<HTMLDivElement>(null);
   const testimonialRef = useRef<HTMLDivElement>(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const headlineLines = useMemo(
     () => splitIntoLines(home.heroHeadline, 3),
     [home.heroHeadline],
-  );
-  const marqueeItems = useMemo(
-    () =>
-      [
-        ...home.featuredServices.map((service) => service.title),
-        ...home.featuredProjects.map((project) => project.client),
-        "Cre8iq",
-        "Lagos",
-      ].filter(Boolean),
-    [home.featuredProjects, home.featuredServices],
   );
   const manifestoWords = useMemo(
     () =>
@@ -167,15 +156,6 @@ export function HomeExperience({ home }: HomeExperienceProps) {
         },
       });
 
-      if (marqueeRef.current) {
-        gsap.to(marqueeRef.current, {
-          xPercent: -50,
-          repeat: -1,
-          duration: 28,
-          ease: "none",
-        });
-      }
-
       gsap.utils
         .toArray<HTMLElement>("[data-home-reveal]")
         .forEach((element, index) => {
@@ -272,7 +252,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
                 {home.announcement || home.heroEyebrow}
               </span>
               <span className="h-px w-10 bg-accent" />
-              <span className="text-sm text-muted">Remote collaboration</span>
+              <span className="text-sm text-muted">Available for remote projects</span>
             </div>
 
             <h1 className="mt-10 max-w-5xl font-heading text-4xl font-semibold leading-[1.04] sm:text-5xl md:text-6xl">
@@ -356,22 +336,51 @@ export function HomeExperience({ home }: HomeExperienceProps) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-border py-16">
-        <p className="relative z-10 mb-10 text-center text-xs font-semibold uppercase text-muted">
-          Creative range
-        </p>
-        <div className="cre8iq-edge-mask relative z-10 flex overflow-hidden">
+      <section className="relative overflow-hidden border-t border-border px-6 py-24 sm:px-10 md:py-32 lg:px-14">
+        <div className="relative z-10 mx-auto max-w-7xl">
           <div
-            ref={marqueeRef}
-            className="flex w-fit shrink-0 items-center gap-14 whitespace-nowrap px-7 will-change-transform md:gap-24"
+            data-home-reveal
+            className="grid gap-5 md:grid-cols-[0.85fr_1.15fr] md:items-end"
           >
-            {[...marqueeItems, ...marqueeItems].map((item, index) => (
-              <span
-                key={`${item}-${index}`}
-                className="font-heading text-2xl text-muted transition-colors duration-500 hover:text-foreground md:text-4xl"
+            <p className="text-sm font-semibold text-accent">Design principles</p>
+            <h2 className="max-w-3xl font-heading text-3xl font-semibold leading-tight sm:text-4xl">
+              Good creative work should feel clear, considered, and useful.
+            </h2>
+          </div>
+
+          <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-10">
+            {[
+              {
+                title: "Clarity",
+                description:
+                  "Start with what people need to understand and do, then make the next step feel natural.",
+              },
+              {
+                title: "Character",
+                description:
+                  "Give every brand and product a point of view that feels distinctive and intentional.",
+              },
+              {
+                title: "Care",
+                description:
+                  "Sweat the details so the finished work feels polished, responsive, and ready to use.",
+              },
+            ].map((principle, index) => (
+              <article
+                key={principle.title}
+                data-home-reveal
+                className="border-t border-border pt-5"
               >
-                {item}
-              </span>
+                <p className="font-heading text-sm font-semibold text-accent">
+                  0{index + 1}
+                </p>
+                <h3 className="mt-5 font-heading text-2xl font-semibold">
+                  {principle.title}
+                </h3>
+                <p className="mt-3 max-w-sm text-base leading-7 text-muted">
+                  {principle.description}
+                </p>
+              </article>
             ))}
           </div>
         </div>
@@ -465,6 +474,8 @@ export function HomeExperience({ home }: HomeExperienceProps) {
                   visual={spotlightProject.visual}
                   imageUrl={spotlightProject.imageUrl}
                   imageAlt={spotlightProject.imageAlt}
+                  imageWidth={spotlightProject.imageWidth}
+                  imageHeight={spotlightProject.imageHeight}
                   priority
                 />
               </div>

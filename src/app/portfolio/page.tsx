@@ -11,7 +11,7 @@ import {
 export const metadata: Metadata = {
   title: "Portfolio",
   description:
-    "Explore sample Cre8iq portfolio projects across design, product, and web development.",
+    "Explore selected Cre8iq projects across design, product, and web development.",
   alternates: {
     canonical: "/portfolio",
   },
@@ -25,7 +25,7 @@ export default async function PortfolioPage() {
       <section className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:px-14">
         <SectionIntro
           eyebrow="Portfolio"
-          title="Selected sample work across brand visuals, product design, and web development."
+          title="Selected work across brand visuals, product design, and web development."
           description="A focused archive of visual systems, product concepts, and refined web experiences, shaped to show both the thinking and the finish."
         />
 

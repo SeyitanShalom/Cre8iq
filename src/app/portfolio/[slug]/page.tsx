@@ -130,6 +130,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           visual={project.visual}
           imageUrl={project.imageUrl}
           imageAlt={project.imageAlt}
+          imageWidth={project.imageWidth}
+          imageHeight={project.imageHeight}
           priority
         />
       </section>
@@ -184,7 +186,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 Related work
               </p>
               <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight">
-                More sample projects with a similar creative direction.
+                More projects with a similar creative direction.
               </h2>
             </div>
             <Link

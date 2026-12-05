@@ -174,7 +174,7 @@ export default async function ServicesPage() {
         primaryHref="/contact"
         primaryLabel="Discuss a project"
         secondaryHref="/portfolio"
-        secondaryLabel="See sample work"
+        secondaryLabel="See selected work"
       />
     </>
   );

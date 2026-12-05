@@ -3,7 +3,7 @@ import {
   getRelatedProjects as getLocalRelatedProjects,
   homepageStats,
   processSteps,
-  sampleProjects,
+  portfolioProjects,
   services,
   testimonials,
   type HomepageStat,
@@ -32,7 +32,7 @@ export type HomePageContent = {
 };
 
 const homeText = {
-  heroEyebrow: "Premium personal creative / Lagos, Nigeria",
+  heroEyebrow: "Brand, product & web design",
   heroHeadline:
     "I design brand visuals, product experiences, and websites that feel clear, beautiful, and built to work.",
   heroSubtext:
@@ -44,7 +44,7 @@ const homeText = {
 };
 
 export const getPortfolioProjects = cache(async function getPortfolioProjects() {
-  return sampleProjects;
+  return portfolioProjects;
 });
 
 export const getProject = cache(async function getProject(slug: string) {
