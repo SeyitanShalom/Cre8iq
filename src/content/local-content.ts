@@ -30,9 +30,10 @@ export type SiteService = {
 
 export const homepageStats: HomepageStat[] = [
   { value: "03", label: "Core creative disciplines" },
-  { value: "08", label: "Selected projects" },
+  { value: "10", label: "Selected projects" },
   { value: "01", label: "Personal brand with a focused premium direction" },
 ];
+
 
 export const processSteps: ProcessStep[] = [
   {
@@ -241,7 +242,7 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Full-Stack Development",
     accent: "#00acb5",
     visual: "web-application",
-    imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20180022.png",
+    imageUrl: "/Projects%20Screenshots/Web%20Development/Crowdlog/Screenshot%202026-11-30%20180022.png",
     imageAlt: "CrowdLog attendance workspace showing an event record table and saved events",
     imageWidth: 1920,
     imageHeight: 930,
@@ -278,12 +279,12 @@ export const portfolioProjects: PortfolioProject[] = [
     metrics: [],
     gallery: [
       {
-        title: "Template Builder",
+        title: "Event Setup",
         label: "01 / Event setup",
         description:
-          "Event owners define reusable fields and validation rules for each attendance template.",
+          "Create an event, enter its details, and choose the attendance template for its records.",
         visual: "web-application",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20175704.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Crowdlog/Screenshot%202026-11-30%20175704.png",
         imageAlt: "CrowdLog event setup form with attendance template options",
         imageWidth: 1920,
         imageHeight: 929,
@@ -294,18 +295,18 @@ export const portfolioProjects: PortfolioProject[] = [
         description:
           "Uploaded sheets are processed into editable rows that event members can review and approve.",
         visual: "dashboard",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20175949.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Crowdlog/Screenshot%202026-11-30%20175949.png",
         imageAlt: "CrowdLog OCR review workspace showing an uploaded attendance sheet and extracted records",
         imageWidth: 1920,
         imageHeight: 929,
       },
       {
-        title: "Team Workspace",
-        label: "03 / Access and reporting",
+        title: "Attendance Records",
+        label: "03 / Record management",
         description:
-          "Owner and reviewer roles support team access, event progress, and record exports.",
+          "Review attendance rows and update participant details before exporting event records.",
         visual: "dashboard",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-30%20180108.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Crowdlog/Screenshot%202026-11-30%20180108.png",
         imageAlt: "CrowdLog attendance records workspace with editable participant details",
         imageWidth: 1920,
         imageHeight: 928,
@@ -370,7 +371,7 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Full-Stack Web Development",
     accent: "#f5c84c",
     visual: "web-application",
-    imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140132.png",
+    imageUrl: "/Projects%20Screenshots/Web%20Development/Bankers%27%20Cup/Screenshot%202026-11-28%20140132.png",
     imageAlt: "Bankers Cup competition homepage with tournament fixtures and match information",
     imageWidth: 1902,
     imageHeight: 933,
@@ -399,12 +400,12 @@ export const portfolioProjects: PortfolioProject[] = [
     metrics: [],
     gallery: [
       {
-        title: "Competition Pages",
+        title: "Teams",
         label: "01 / Public experience",
         description:
-          "Public pages bring together tournament information for teams, fixtures, news, and match details.",
+          "Browse participating teams and review their recorded tournament performance.",
         visual: "website",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140215.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Bankers%27%20Cup/Screenshot%202026-11-28%20140215.png",
         imageAlt: "Bankers Cup teams page showing participating teams",
         imageWidth: 1901,
         imageHeight: 927,
@@ -413,20 +414,20 @@ export const portfolioProjects: PortfolioProject[] = [
         title: "Fixture & Match Centre",
         label: "02 / Match management",
         description:
-          "Match records and events power scores, results, and match detail pages.",
+          "Browse completed fixtures and scores, with links to each match's details.",
         visual: "web-application",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140248.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Bankers%27%20Cup/Screenshot%202026-11-28%20140248.png",
         imageAlt: "Bankers Cup fixtures page showing completed matches and results",
         imageWidth: 1901,
         imageHeight: 927,
       },
       {
-        title: "Standings & Player Stats",
+        title: "Player Statistics",
         label: "03 / Competition data",
         description:
-          "Tournament rules and recorded match events feed the standings and player statistics.",
+          "Top scorers, assists, and clean sheets are ranked from recorded match events.",
         visual: "dashboard",
-        imageUrl: "/Projects%20Screenshots/Screenshot%202026-11-28%20140331.png",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/Bankers%27%20Cup/Screenshot%202026-11-28%20140331.png",
         imageAlt: "Bankers Cup player statistics page showing scorer, assist, and clean-sheet leaders",
         imageWidth: 1900,
         imageHeight: 927,
@@ -483,6 +484,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     title: "AI-Powered Interview Platform",
     slug: "ai-interview-platform",
+    websiteUrl: "https://ai-interview-6x1g.vercel.app/",
     category: "Web Development",
     format: "Case study",
     year: "2026",
@@ -490,10 +492,10 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "Product Design and Full-Stack Development",
     accent: "#00acb5",
     visual: "web-application",
-    imageUrl: "/Projects%20Screenshots/Screenshot%20%28168%29.png",
-    imageAlt: "InterviewAI homepage introducing interview practice and company hiring workflows",
-    imageWidth: 1920,
-    imageHeight: 1080,
+    imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20142230.png",
+    imageAlt: "InterviewAI homepage introducing its AI-powered interview practice platform",
+    imageWidth: 1902,
+    imageHeight: 926,
     summary:
       "An AI-powered interview platform that helps candidates practice interviews and enables companies to conduct and assess interviews.",
     overview:
@@ -524,32 +526,65 @@ export const portfolioProjects: PortfolioProject[] = [
         description:
           "Candidates choose a role and session settings before starting an interview practice session.",
         visual: "web-application",
-        imageUrl: "/Projects%20Screenshots/Screenshot%20%28174%29.png",
-        imageAlt: "InterviewAI practice interview setup screen",
-        imageWidth: 1920,
-        imageHeight: 1080,
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20144759.png",
+        imageAlt: "InterviewAI practice setup with role, duration, and question settings",
+        imageWidth: 1838,
+        imageHeight: 969,
       },
       {
-        title: "Assessment Report",
-        label: "02 / AI feedback",
+        title: "Live Interview",
+        label: "02 / Interview experience",
         description:
-          "Candidates review an overall assessment and rubric-based feedback after an interview.",
+          "Candidates respond to interview prompts in a recorded, AI-assisted session.",
+        visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20145315.png",
+        imageAlt:
+          "InterviewAI live practice session with an interview prompt and recording controls",
+        imageWidth: 1854,
+        imageHeight: 970,
+      },
+      {
+        title: "AI Assessment Report",
+        label: "03 / AI feedback",
+        description:
+          "Candidates review their overall score and rubric-based feedback after an interview.",
         visual: "dashboard",
-        imageUrl: "/Projects%20Screenshots/Screenshot%20%28177%29.png",
-        imageAlt: "InterviewAI assessment report with overall scoring and rubric feedback",
-        imageWidth: 1920,
-        imageHeight: 1080,
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20145035.png",
+        imageAlt: "InterviewAI assessment report with overall scoring and interview feedback",
+        imageWidth: 1855,
+        imageHeight: 972,
       },
       {
-        title: "Company Application",
-        label: "03 / Company workflow",
+        title: "Applicant Management",
+        label: "04 / Company workflow",
         description:
-          "Applicants submit their details through a company interview application form.",
-        visual: "website",
-        imageUrl: "/Projects%20Screenshots/Screenshot%20%28178%29.png",
-        imageAlt: "InterviewAI company job application form",
-        imageWidth: 1920,
-        imageHeight: 1080,
+          "Company teams review incoming applications and move candidates through the hiring process.",
+        visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20145531.png",
+        imageAlt: "InterviewAI company dashboard showing applicant management",
+        imageWidth: 1854,
+        imageHeight: 971,
+      },
+      {
+        title: "Interview Kits",
+        label: "05 / Structured interviews",
+        description: "Hiring teams build reusable interview kits with role-specific questions.",
+        visual: "web-application",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20145516.png",
+        imageAlt: "InterviewAI interview kit library with role-specific question sets",
+        imageWidth: 1854,
+        imageHeight: 971,
+      },
+      {
+        title: "Hiring Analytics",
+        label: "06 / Company insights",
+        description:
+          "Company dashboards summarize candidate volume, interview completion, and score trends.",
+        visual: "dashboard",
+        imageUrl: "/Projects%20Screenshots/Web%20Development/AI-Interview/Screenshot%202026-12-05%20145604.png",
+        imageAlt: "InterviewAI company analytics dashboard showing candidate and interview metrics",
+        imageWidth: 1853,
+        imageHeight: 972,
       },
     ],
     caseStudy: {
@@ -590,6 +625,7 @@ export const portfolioProjects: PortfolioProject[] = [
       ],
     },
   },
+  /*
   {
     title: "Johnvents Apex League",
     slug: "johnvents-apex-league",
@@ -688,292 +724,7 @@ export const portfolioProjects: PortfolioProject[] = [
       ],
     },
   },
-  {
-    title: "Attendance OCR System",
-    slug: "attendance-ocr-system",
-    category: "Web Development",
-    format: "Case study",
-    year: "2026",
-    client: "Independent Project",
-    role: "System Design and Full-Stack Development",
-    accent: "#00575c",
-    visual: "web-application",
-    summary:
-      "An attendance digitization system concept that extracts information from photographed or scanned attendance records.",
-    overview:
-      "The system explores how attendance information can be captured from different document layouts and converted into structured digital records.",
-    challenge:
-      "Attendance sheets differ in their layouts and fields, making it difficult to extract and store information using one fixed format.",
-    direction:
-      "The proposed workflow combines OCR-based text extraction with flexible field recognition and structured data storage.",
-    outcome:
-      "A system concept for reducing manual attendance data entry and supporting varied attendance record formats.",
-    services: [
-      "System Design",
-      "Web Development",
-      "OCR Integration",
-      "Database Design",
-    ],
-    tools: ["Python", "OCR Technology", "React", "Database Technologies"],
-    highlights: [
-      "Image-based text extraction",
-      "Flexible attendance fields",
-      "Structured digital records",
-    ],
-    goals: [
-      "Reduce manual data entry",
-      "Support different attendance sheet formats",
-      "Organize extracted information for later retrieval",
-    ],
-    metrics: [],
-    gallery: [
-      {
-        title: "Document Capture",
-        label: "01 / Input",
-        description:
-          "A workflow for submitting photographed or scanned attendance sheets.",
-        visual: "web-application",
-      },
-      {
-        title: "Extracted Information",
-        label: "02 / Data extraction",
-        description:
-          "A review interface for checking information extracted from attendance records.",
-        visual: "dashboard",
-      },
-      {
-        title: "Digital Records",
-        label: "03 / Data management",
-        description:
-          "A structured view of attendance data after extraction and review.",
-        visual: "website",
-      },
-    ],
-    caseStudy: {
-      process: [
-        "Identified common attendance sheet layouts and field variations.",
-        "Considered OCR workflows for extracting text from document images.",
-        "Designed a flexible approach to handling different extracted fields.",
-        "Planned how extracted information could be reviewed and stored.",
-      ],
-      solution:
-        "An attendance digitization workflow that treats document images as inputs and structured attendance records as outputs.",
-      results: [
-        "Defined a flexible approach to attendance data extraction.",
-        "Identified the need for review and correction of OCR results.",
-        "Outlined a data model for varying attendance fields.",
-      ],
-      sections: [
-        {
-          title: "Document Processing",
-          description:
-            "The input workflow accommodates attendance records with different layouts.",
-          points: [
-            "Photograph or scan attendance documents",
-            "Extract text using OCR",
-            "Review extracted fields for accuracy",
-          ],
-        },
-        {
-          title: "Flexible Data Storage",
-          description:
-            "The system is intended to handle different fields depending on the attendance document.",
-          points: [
-            "Support different attendance attributes",
-            "Organize extracted records",
-            "Enable retrieval of saved information",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    title: "Glowera Skincare App",
-    slug: "glowera-skincare-app",
-    category: "UI/UX Design",
-    format: "Case study",
-    year: "2025",
-    client: "SIWES Project",
-    role: "UI/UX Designer",
-    accent: "#00acb5",
-    visual: "mobile-app",
-    summary:
-      "A skincare app concept focused on presenting skincare products and information through a clear mobile experience.",
-    overview:
-      "Glowera was one of the product design projects explored during your SIWES placement, providing an opportunity to apply user interface and experience design principles.",
-    challenge:
-      "Skincare products and related information need to be presented in a way that feels approachable and easy to navigate on mobile devices.",
-    direction:
-      "The design work focused on mobile interface structure, visual hierarchy, and a consistent product experience.",
-    outcome:
-      "A skincare product design project demonstrating mobile UI/UX design and interface organization.",
-    services: ["UI/UX Design", "Mobile App Design", "Prototyping"],
-    tools: ["Figma", "FigJam"],
-    highlights: [
-      "Mobile interface design",
-      "Visual hierarchy",
-      "User flow exploration",
-    ],
-    goals: [
-      "Create a clear mobile browsing experience",
-      "Organize skincare information effectively",
-      "Apply consistent interface design principles",
-    ],
-    metrics: [],
-    gallery: [
-      {
-        title: "App Interface",
-        label: "01 / Mobile UI",
-        description: "Selected mobile screens from the skincare app design.",
-        visual: "mobile-app",
-      },
-      {
-        title: "Interface Patterns",
-        label: "02 / Components",
-        description:
-          "Reusable interface elements and visual patterns used in the design.",
-        visual: "website",
-      },
-      {
-        title: "User Flow",
-        label: "03 / Experience",
-        description:
-          "The planned flow through the app's key user interactions.",
-        visual: "mobile-app",
-      },
-    ],
-    caseStudy: {
-      process: [
-        "Explored the product's user experience and information structure.",
-        "Organized the mobile screens and navigation flow.",
-        "Developed the interface in Figma.",
-        "Refined visual consistency across the designed screens.",
-      ],
-      solution:
-        "A mobile-first skincare app design focused on accessible navigation and a consistent visual experience.",
-      results: [
-        "Produced a structured mobile UI/UX design direction.",
-        "Applied consistent interface patterns.",
-        "Practised product design workflows during SIWES.",
-      ],
-      sections: [
-        {
-          title: "Mobile Experience",
-          description:
-            "The design prioritizes clarity and comfortable navigation on smaller screens.",
-          points: [
-            "Mobile screen layouts",
-            "Information hierarchy",
-            "Consistent UI patterns",
-          ],
-        },
-        {
-          title: "Design Process",
-          description:
-            "The project provided practical experience with interface design and prototyping.",
-          points: [
-            "Figma-based design",
-            "User flow planning",
-            "Interface refinement",
-          ],
-        },
-      ],
-    },
-  },
-  {
-    title: "RememberMe Task Manager",
-    slug: "rememberme-task-manager",
-    category: "UI/UX Design",
-    format: "Case study",
-    year: "2025",
-    client: "SIWES Project",
-    role: "UI/UX Designer",
-    accent: "#00575c",
-    visual: "mobile-app",
-    summary:
-      "A task management app concept designed to help users organize tasks and keep track of their responsibilities.",
-    overview:
-      "RememberMe was a task management product explored during SIWES, with a focus on organizing tasks through a mobile interface.",
-    challenge:
-      "Users need a clear way to view, organize, and keep track of tasks without making everyday planning feel complicated.",
-    direction:
-      "The design explored task organization, interface hierarchy, and mobile-friendly interaction patterns.",
-    outcome:
-      "A mobile product design project centered on task management and everyday productivity.",
-    services: ["UI/UX Design", "Mobile App Design", "Prototyping"],
-    tools: ["Figma", "FigJam"],
-    highlights: [
-      "Task management interface",
-      "Mobile user flows",
-      "Productivity-focused UI",
-    ],
-    goals: [
-      "Make tasks easier to organize",
-      "Keep task information easy to scan",
-      "Create a straightforward mobile experience",
-    ],
-    metrics: [],
-    gallery: [
-      {
-        title: "Task Overview",
-        label: "01 / Task organization",
-        description:
-          "A mobile interface concept for viewing and organizing tasks.",
-        visual: "mobile-app",
-      },
-      {
-        title: "Task Details",
-        label: "02 / Task flow",
-        description:
-          "An exploration of how task information and actions can be presented clearly.",
-        visual: "mobile-app",
-      },
-      {
-        title: "Interface System",
-        label: "03 / UI patterns",
-        description:
-          "Consistent components and visual patterns across the product screens.",
-        visual: "website",
-      },
-    ],
-    caseStudy: {
-      process: [
-        "Considered common task management needs and user flows.",
-        "Organized the mobile interface around task information.",
-        "Designed screens and interactions in Figma.",
-        "Refined the interface for clarity and consistency.",
-      ],
-      solution:
-        "A task management app design concept that organizes everyday responsibilities within a clear mobile interface.",
-      results: [
-        "Developed a mobile task management design direction.",
-        "Explored productivity-focused screen layouts.",
-        "Applied reusable interface design patterns.",
-      ],
-      sections: [
-        {
-          title: "Task Organization",
-          description:
-            "The interface is designed to make tasks easier to understand and manage.",
-          points: [
-            "Task overview",
-            "Task information hierarchy",
-            "Clear interaction patterns",
-          ],
-        },
-        {
-          title: "Product Design",
-          description:
-            "The project focused on translating a productivity use case into a mobile interface.",
-          points: [
-            "Mobile-first screen design",
-            "User flow exploration",
-            "Consistent UI components",
-          ],
-        },
-      ],
-    },
-  },
+  */
   {
     title: "Airline Travel App",
     slug: "airline-travel-app",
@@ -984,6 +735,9 @@ export const portfolioProjects: PortfolioProject[] = [
     role: "UI/UX Designer",
     accent: "#00acb5",
     visual: "mobile-app",
+    imageUrl:
+      "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Check%20In.png",
+    imageAlt: "Airline travel app check-in screen",
     summary:
       "An airline app concept exploring digital check-in, boarding passes, luggage tracking, and flight notifications.",
     overview:
@@ -1010,25 +764,67 @@ export const portfolioProjects: PortfolioProject[] = [
     metrics: [],
     gallery: [
       {
-        title: "Check-in Experience",
+        title: "Digital Check-In",
         label: "01 / Passenger journey",
-        description:
-          "A flow exploring check-in availability, passenger registration, and boarding pass access.",
+        description: "A screen for completing the passenger check-in flow.",
         visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Check%20In.png",
+        imageAlt: "Airline travel app digital check-in screen",
+      },
+      {
+        title: "Document Scan",
+        label: "02 / Travel documents",
+        description: "A document scanning step in the passenger journey.",
+        visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Document%20Scan.png",
+        imageAlt: "Airline travel app travel document scanning screen",
+      },
+      {
+        title: "Document Details",
+        label: "03 / Passenger information",
+        description: "A screen for reviewing or entering travel document details.",
+        visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Document%20Manual%20Details.png",
+        imageAlt: "Airline travel app travel document details screen",
+      },
+      {
+        title: "Flight Timeline",
+        label: "04 / Journey progress",
+        description: "A timeline view of flight progress and travel milestones.",
+        visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Flight%20Timeline.png",
+        imageAlt: "Airline travel app flight timeline screen",
+      },
+      {
+        title: "Flight Updates",
+        label: "05 / Travel updates",
+        description: "A screen for keeping passengers informed about their flight.",
+        visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Flight%20Update.png",
+        imageAlt: "Airline travel app flight update screen",
       },
       {
         title: "Luggage Tracking",
-        label: "02 / Travel updates",
-        description:
-          "A concept for making luggage status and tracking information accessible to passengers.",
+        label: "06 / Baggage journey",
+        description: "A view of baggage status and luggage tracking information.",
         visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Luggage%20Tracking.png",
+        imageAlt: "Airline travel app luggage tracking screen",
       },
       {
-        title: "Flight Notifications",
-        label: "03 / Flight information",
-        description:
-          "A mobile experience for communicating relevant flight updates and travel information.",
+        title: "Boarding Pass",
+        label: "07 / Boarding",
+        description: "A digital boarding pass with flight and passenger details.",
         visual: "mobile-app",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Airline%20Travel%20App/Boarding%20Pass.png",
+        imageAlt: "Airline travel app digital boarding pass screen",
       },
     ],
     caseStudy: {
@@ -1067,6 +863,444 @@ export const portfolioProjects: PortfolioProject[] = [
           ],
         },
       ],
+    },
+  },
+  {
+    title: "Smart Factory Sustainable Denim Website",
+    slug: "smart-factory-website-design",
+    category: "UI/UX Design",
+    format: "Simple project",
+    year: "2024",
+    client: "Independent Concept",
+    role: "UI/UX Designer",
+    accent: "#a87500",
+    visual: "website",
+    imageUrl:
+      "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/Home%20Page.png",
+    imageAlt:
+      "Smart Factory sustainable denim website homepage design",
+    summary:
+      "A sustainable denim storefront concept presenting the brand, its collection, and its product values.",
+    overview:
+      "A multi-page website design for a sustainable denim brand, covering its homepage, product collection, story, blog, and contact information.",
+    challenge:
+      "Present the clothing collection and sustainability message across a clear, consistent shopping experience.",
+    direction:
+      "Pair editorial fashion imagery with a restrained black, white, and gold palette and straightforward page navigation.",
+    outcome:
+      "A set of high-fidelity website screens for the brand's main pages and product collection.",
+    services: ["UI/UX Design", "Website Design"],
+    tools: ["Figma"],
+    highlights: [
+      "Sustainable denim storefront",
+      "Product collection browsing",
+      "Brand story and editorial content",
+    ],
+    goals: [
+      "Present the brand and its sustainability message",
+      "Make the denim collection easy to browse",
+      "Provide clear paths to brand and contact information",
+    ],
+    metrics: [],
+    gallery: [
+      {
+        title: "Homepage",
+        label: "01 / Brand introduction",
+        description:
+          "Introduces the sustainable denim brand, its values, and featured products.",
+        visual: "website",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/Home%20Page.png",
+        imageAlt: "Smart Factory homepage with sustainable denim messaging",
+      },
+      {
+        title: "Product Collection",
+        label: "02 / Shopping experience",
+        description:
+          "Displays the denim collection with product categories and item details.",
+        visual: "website",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/Products%20Page.png",
+        imageAlt: "Smart Factory sustainable denim product collection page",
+      },
+      {
+        title: "About the Brand",
+        label: "03 / Brand story",
+        description:
+          "Presents the brand story and the people behind the sustainable fashion concept.",
+        visual: "website",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/About%20Page.png",
+        imageAlt: "Smart Factory about page describing the brand story",
+      },
+      {
+        title: "Blog",
+        label: "04 / Editorial content",
+        description:
+          "Organizes editorial content around the brand and its collection.",
+        visual: "website",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/Blogs%20Page.png",
+        imageAlt: "Smart Factory blog page design",
+      },
+      {
+        title: "Contact",
+        label: "05 / Contact information",
+        description:
+          "Provides visitors with a clear page for reaching the brand.",
+        visual: "website",
+        imageUrl:
+          "/Projects%20Screenshots/UIUX%20Design/Smart%20Factory/Contact%20Page.png",
+        imageAlt: "Smart Factory contact page design",
+      },
+    ],
+    simpleProject: {
+      scope:
+        "A multi-page sustainable denim website concept focused on brand presentation and product discovery.",
+      deliverables: [
+        "Homepage design",
+        "Product collection page",
+        "About, blog, and contact pages",
+      ],
+      handoff: ["High-fidelity website screens designed in Figma"],
+    },
+  },
+  {
+    title: "Johnvents Apex League Campaign Graphics",
+    slug: "johnvents-apex-league-graphics",
+    category: "Graphic Design",
+    format: "Simple project",
+    year: "2025-2026",
+    client: "Johnvents Apex League",
+    role: "Graphic Designer",
+    accent: "#c51f26",
+    visual: "social-kit",
+    imageUrl: "/Projects%20Screenshots/Graphic%20Design/Opening-Ceremony.png",
+    imageAlt:
+      "Apex League opening ceremony poster with team crests and event details",
+    imageWidth: 1500,
+    imageHeight: 1500,
+    summary:
+      "A set of campaign graphics for the Johnvents Apex League's 2025/26 season, covering key events and league programming.",
+    overview:
+      "Promotional artwork for the Apex League season, including an opening ceremony poster, a draw announcement, and a radio programme flyer.",
+    challenge:
+      "Communicate competition events and league programming through clear, distinct social graphics.",
+    direction:
+      "Use the league's red and black palette, football imagery, team marks, and concise event information across the campaign.",
+    outcome:
+      "A coordinated set of square graphics for the league's opening ceremony, season draw, and radio programme.",
+    services: ["Graphic Design"],
+    tools: [],
+    highlights: [
+      "Opening ceremony and match promotion",
+      "2025/26 season draw announcement",
+      "Crest 106.1 FM programme flyer",
+    ],
+    goals: [
+      "Promote key league events",
+      "Present match and programme details in social graphics",
+    ],
+    metrics: [],
+    gallery: [
+      {
+        title: "Opening Ceremony",
+        label: "01 / Event poster",
+        description:
+          "Promotes the opening ceremony and opening match of the competition.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Opening-Ceremony.png",
+        imageAlt:
+          "Johnvents Apex League opening ceremony poster with team crests and match details",
+        imageWidth: 1500,
+        imageHeight: 1500,
+      },
+      {
+        title: "League Draw",
+        label: "02 / Season announcement",
+        description:
+          "Announces the 2025/26 Apex League draw with its event date and venue information.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Apex-Draw.png",
+        imageAlt: "Johnvents Apex League 2025/26 draw announcement poster",
+        imageWidth: 1500,
+        imageHeight: 1500,
+      },
+      {
+        title: "Radio Programme",
+        label: "03 / Programme promotion",
+        description:
+          "Promotes the league's Crest 106.1 FM programme and weekly broadcast time.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Apex-Radio.png",
+        imageAlt:
+          "Johnvents Apex League Crest 106.1 FM radio programme promotional graphic",
+        imageWidth: 1500,
+        imageHeight: 1500,
+      },
+    ],
+    simpleProject: {
+      scope:
+        "A season campaign for the Apex League, with graphics for competition events and radio programming.",
+      deliverables: [
+        "Opening ceremony poster",
+        "League draw announcement",
+        "Radio programme flyer",
+      ],
+      handoff: ["Three square PNG graphics"],
+    },
+  },
+  {
+    title: "Evelyn Cakes & Treats Campaign Graphics",
+    slug: "evelyn-cakes-treats-graphics",
+    category: "Graphic Design",
+    format: "Simple project",
+    year: "2024-2026",
+    client: "Evelyn Cakes & Treats",
+    role: "Graphic Designer",
+    accent: "#a51d28",
+    visual: "social-kit",
+    imageUrl: "/Projects%20Screenshots/Graphic%20Design/Evelyn-cakes-and-pastries.png",
+    imageAlt:
+      "Evelyn Cakes & Treats promotional graphic featuring a celebration cake and bakery services",
+    imageWidth: 1500,
+    imageHeight: 1500,
+    summary:
+      "Promotional graphics for Evelyn Cakes & Treats, including a bakery overview, cake menu, and booking flyer.",
+    overview:
+      "A collection of branded graphics presenting the bakery's services, cake options, prices, and ordering information.",
+    challenge:
+      "Show the bakery's range and make menu and ordering details easy to find in promotional artwork.",
+    direction:
+      "Use a consistent red palette and cake photography across the overview graphic, menu, and booking flyer.",
+    outcome:
+      "A small campaign set covering bakery promotion, product pricing, and custom cake enquiries.",
+    services: ["Graphic Design"],
+    tools: [],
+    highlights: [
+      "Bakery services promotion",
+      "Cake menu with prices",
+      "Custom-order booking flyer",
+    ],
+    goals: [
+      "Promote the bakery's products and services",
+      "Make cake and ordering information easy to scan",
+    ],
+    metrics: [],
+    gallery: [
+      {
+        title: "Bakery Promotion",
+        label: "01 / Brand promotion",
+        description:
+          "Introduces the bakery's cake and pastry offering with contact details.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Evelyn-cakes-and-pastries.png",
+        imageAlt:
+          "Evelyn Cakes & Treats promotional artwork featuring a celebration cake and service list",
+        imageWidth: 1500,
+        imageHeight: 1500,
+      },
+      {
+        title: "Cake Menu",
+        label: "02 / Menu design",
+        description:
+          "Lists cake varieties and prices in a branded menu layout.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Evelyn%20Cakes%20Menu.png",
+        imageAlt: "Evelyn Cakes & Treats menu listing cake options and prices",
+        imageWidth: 3000,
+        imageHeight: 3600,
+      },
+      {
+        title: "Cake Booking Flyer",
+        label: "03 / Order promotion",
+        description:
+          "Promotes cake orders with product photography and booking details.",
+        visual: "social-kit",
+        imageUrl:
+          "/Projects%20Screenshots/Graphic%20Design/Evelyn-Cakes-new-main-flyer.png",
+        imageAlt:
+          "Evelyn Cakes & Treats booking flyer with cake photography and contact details",
+        imageWidth: 1500,
+        imageHeight: 1800,
+      },
+    ],
+    simpleProject: {
+      scope:
+        "Promotional artwork for a bakery, spanning a service overview, a priced cake menu, and a booking flyer.",
+      deliverables: [
+        "Bakery promotion graphic",
+        "Cake menu",
+        "Cake booking flyer",
+      ],
+      handoff: ["Square and portrait PNG graphics"],
+    },
+  },
+  {
+    title: "HerExcellency Petals & Fans Flyer",
+    slug: "herexcellency-petals-and-fans-flyer",
+    category: "Graphic Design",
+    format: "Simple project",
+    year: "2026",
+    client: "HerExcellency Petals & Fans",
+    role: "Graphic Designer",
+    accent: "#a124b4",
+    visual: "social-kit",
+    imageUrl:
+      "/Projects%20Screenshots/Graphic%20Design/HerExcellency%20Petals%20%26%20Fans.png",
+    imageAlt:
+      "HerExcellency Petals & Fans flyer featuring a model, hand fans, and bridal services",
+    imageWidth: 3000,
+    imageHeight: 3300,
+    summary:
+      "A promotional flyer introducing HerExcellency Petals & Fans' bridal accessories and floral services.",
+    overview:
+      "The flyer presents hand fans, bridal bouquets, and fascinators in a portrait social graphic.",
+    challenge:
+      "Bring several related bridal products and services together in one promotional design.",
+    direction:
+      "Pair product photography with a purple and pink palette and clear service groupings.",
+    outcome:
+      "A portrait flyer that introduces the brand's products and services in one place.",
+    services: ["Graphic Design"],
+    tools: [],
+    highlights: [
+      "Bridal hand fans and bouquets",
+      "Fascinator services",
+      "Product-led portrait layout",
+    ],
+    goals: ["Introduce the brand's bridal products and services"],
+    metrics: [],
+    gallery: [
+      {
+        title: "Services Flyer",
+        label: "01 / Promotional design",
+        description:
+          "Introduces the brand's hand fans, bridal bouquets, and fascinators.",
+        visual: "social-kit",
+        imageUrl:
+          "/Projects%20Screenshots/Graphic%20Design/HerExcellency%20Petals%20%26%20Fans.png",
+        imageAlt:
+          "HerExcellency Petals & Fans promotional flyer with product and service details",
+        imageWidth: 3000,
+        imageHeight: 3300,
+      },
+    ],
+    simpleProject: {
+      scope:
+        "A portrait promotional graphic for the brand's bridal accessories and floral services.",
+      deliverables: ["Petals & Fans services flyer"],
+      handoff: ["Portrait PNG graphic"],
+    },
+  },
+  {
+    title: "Dauntless Beads Promotional Design",
+    slug: "dauntless-beads-promotional-design",
+    category: "Graphic Design",
+    format: "Simple project",
+    year: "2026",
+    client: "Dauntless Beads",
+    role: "Graphic Designer",
+    accent: "#a64720",
+    visual: "social-kit",
+    imageUrl: "/Projects%20Screenshots/Graphic%20Design/Dauntless%20Beads%20design.png",
+    imageAlt:
+      "Dauntless Beads promotional artwork featuring bead accessories and an order call to action",
+    imageWidth: 3000,
+    imageHeight: 3300,
+    summary:
+      "Promotional artwork showcasing Dauntless Beads accessories, custom beadwork, and ordering information.",
+    overview:
+      "The design presents beaded bags, jewellery, and custom bead services with product images and an order prompt.",
+    challenge:
+      "Show a broad range of bead products and custom services while keeping the order prompt visible.",
+    direction:
+      "Use product photography, a warm neutral palette, and grouped service details to structure the flyer.",
+    outcome:
+      "A portrait promotional design combining product examples, service information, and an order call to action.",
+    services: ["Graphic Design"],
+    tools: [],
+    highlights: [
+      "Beaded accessories and custom designs",
+      "Product examples",
+      "Order call to action",
+    ],
+    goals: ["Promote the beadwork range and custom order service"],
+    metrics: [],
+    gallery: [
+      {
+        title: "Bead Accessories Flyer",
+        label: "01 / Product promotion",
+        description:
+          "Highlights bead accessories, custom designs, and ordering details.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/Dauntless%20Beads%20design.png",
+        imageAlt:
+          "Dauntless Beads flyer showing bead accessories, services, and an order prompt",
+        imageWidth: 3000,
+        imageHeight: 3300,
+      },
+    ],
+    simpleProject: {
+      scope:
+        "A promotional flyer for Dauntless Beads' accessories and custom bead services.",
+      deliverables: ["Bead accessories and services flyer"],
+      handoff: ["Portrait PNG graphic"],
+    },
+  },
+  {
+    title: "ZaynThreads Promotional Flyer",
+    slug: "zaynthreads-promotional-flyer",
+    category: "Graphic Design",
+    format: "Simple project",
+    year: "2025",
+    client: "ZaynThreads",
+    role: "Graphic Designer",
+    accent: "#d35691",
+    visual: "social-kit",
+    imageUrl: "/Projects%20Screenshots/Graphic%20Design/ZaynThreads-flyer.png",
+    imageAlt:
+      "ZaynThreads flyer showing tailoring services and examples of clothing",
+    imageWidth: 1500,
+    imageHeight: 1800,
+    summary:
+      "A promotional flyer introducing ZaynThreads' tailoring services and clothing range.",
+    overview:
+      "The flyer combines garment examples with a summary of the tailoring services offered by ZaynThreads.",
+    challenge:
+      "Present a varied clothing range and service list in a single portrait promotional design.",
+    direction:
+      "Use a pink palette, garment imagery, and a prominent tailoring message to organise the content.",
+    outcome:
+      "A portrait flyer that introduces the brand's clothing and tailoring services.",
+    services: ["Graphic Design"],
+    tools: [],
+    highlights: [
+      "Tailoring services promotion",
+      "Garment imagery",
+      "Portrait social graphic",
+    ],
+    goals: ["Introduce the brand's clothing and tailoring services"],
+    metrics: [],
+    gallery: [
+      {
+        title: "Tailoring Services Flyer",
+        label: "01 / Brand promotion",
+        description:
+          "Showcases tailoring services alongside selected clothing examples.",
+        visual: "social-kit",
+        imageUrl: "/Projects%20Screenshots/Graphic%20Design/ZaynThreads-flyer.png",
+        imageAlt:
+          "ZaynThreads promotional flyer with garment examples and tailoring details",
+        imageWidth: 1500,
+        imageHeight: 1800,
+      },
+    ],
+    simpleProject: {
+      scope:
+        "A portrait promotional flyer introducing ZaynThreads' clothing and tailoring services.",
+      deliverables: ["Tailoring services flyer"],
+      handoff: ["Portrait PNG graphic"],
     },
   },
 ];

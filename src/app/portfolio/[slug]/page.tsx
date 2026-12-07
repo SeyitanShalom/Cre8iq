@@ -152,7 +152,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               Project gallery
             </p>
             <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight">
-              Polished mockups that show the work across real touchpoints.
+              A closer look at the project&apos;s visual work.
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -395,6 +395,10 @@ function DetailList({
   items: string[];
   compact?: boolean;
 }) {
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
     <article className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent">
       <h3 className="font-heading text-2xl font-semibold">{title}</h3>
