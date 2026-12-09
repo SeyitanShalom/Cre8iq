@@ -481,6 +481,57 @@ a {
   box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
+.cta-section {
+  isolation: isolate;
+  padding: 3rem 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 24%, transparent), transparent);
+}
+
+.cta-panel {
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 1.5rem;
+  background: var(--glass-fill-strong);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), 0 24px 60px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
+}
+
+.cta-primary {
+  background: var(--accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
+  transition: transform 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.cta-primary:hover {
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 86%, var(--pure-white));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.cta-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta-primary__icon {
+  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.cta-primary:hover .cta-primary__icon {
+  transform: rotate(-35deg);
+}
+
+@media (max-width: 640px) {
+  .cta-section {
+    padding-inline: 0.5rem;
+  }
+
+  .cta-panel {
+    border-radius: 1rem;
+  }
+
+}
+
 .text-link-motion {
   background-image: linear-gradient(
     var(--gradient-teal),

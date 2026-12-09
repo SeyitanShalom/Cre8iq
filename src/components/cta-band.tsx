@@ -2,7 +2,7 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 
@@ -71,42 +71,43 @@ export function CtaBand({
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden border-t border-border text-foreground"
+      className="cta-section relative overflow-hidden border-t border-border text-foreground"
     >
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-6 py-24 sm:px-10 lg:grid-cols-[1fr_0.42fr] lg:items-center lg:px-14">
-        <div data-cta-reveal>
-          <p className="text-sm font-semibold text-accent">{eyebrow}</p>
-          <h2 className="mt-4 max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl">
+      <div className="cta-panel relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-7 py-12 sm:px-10 sm:py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:px-14">
+        <div data-cta-reveal className="max-w-3xl">
+          <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
+            <span aria-hidden="true" className="h-px w-7 bg-accent" />
+            {eyebrow}
+          </p>
+          <h2 className="mt-5 max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
             {title}
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-muted md:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-8 text-muted md:text-lg">
             {description}
           </p>
           {secondaryHref && secondaryLabel ? (
             <div className="mt-8">
               <Link
                 href={secondaryHref}
-                className="button-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-semibold text-foreground hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                className="cta-secondary button-lift inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border px-6 text-base font-semibold text-foreground hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <Sparkles aria-hidden="true" className="h-5 w-5" />
+                <ArrowUpRight aria-hidden="true" className="h-5 w-5" />
                 {secondaryLabel}
               </Link>
             </div>
           ) : null}
         </div>
-        <div data-cta-reveal className="flex lg:justify-end">
+        <div data-cta-reveal className="flex flex-col items-start gap-4 lg:items-center">
           <Link
             href={primaryHref}
-            className="group relative flex h-36 w-36 items-center justify-center overflow-hidden rounded-full bg-accent text-center text-base font-semibold text-deep-navy transition-transform duration-500 hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:h-44 md:w-44"
+            className="cta-primary group relative inline-flex min-h-16 items-center justify-between gap-8 overflow-hidden rounded-full px-7 py-4 text-base font-semibold text-deep-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:min-w-64"
           >
-            <span className="absolute inset-0 scale-0 rounded-full bg-accent-strong transition-transform duration-500 group-hover:scale-100" />
-            <span className="relative z-10 max-w-24 group-hover:text-pure-white">
+            <span className="cta-primary__label relative z-10">
               {primaryLabel}
             </span>
-            <ArrowRight
-              aria-hidden="true"
-              className="absolute bottom-9 right-9 z-10 h-5 w-5 transition-transform duration-500 group-hover:translate-x-1 group-hover:text-pure-white"
-            />
+            <span className="cta-primary__icon relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-deep-navy/10 transition-colors duration-300 group-hover:bg-deep-navy group-hover:text-accent">
+              <ArrowRight aria-hidden="true" className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </span>
           </Link>
         </div>
       </div>

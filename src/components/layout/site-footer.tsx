@@ -16,11 +16,11 @@ export function SiteFooter() {
             <BrandLogo className="h-auto w-32" />
           </Link>
           <p className="mt-5 max-w-md text-base leading-7 text-muted">
-            My personal creative space for building thoughtful brands,
-            intuitive interfaces, and refined websites.
+            I design brand identities, digital products, and websites for
+            people building useful things.
           </p>
           <p className="mt-7 text-sm font-semibold uppercase tracking-[0.18em] text-accent-strong dark:text-accent">
-            Crafted with intent
+            Independent design and development
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export function SiteFooter() {
       <div className="relative z-10 border-t border-border px-6 py-5 sm:px-10 lg:px-14">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-2 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>© 2026 Cre8iq.</p>
-          <p>Crafted with intent in Lagos, Nigeria.</p>
+          <p>Based in Lagos, Nigeria.</p>
         </div>
       </div>
     </footer>

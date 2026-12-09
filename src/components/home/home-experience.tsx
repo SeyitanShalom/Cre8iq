@@ -12,7 +12,8 @@ import {
   Palette,
   PencilRuler,
   SearchCheck,
-  Sparkles,
+  Shapes,
+  Workflow,
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
@@ -29,7 +30,7 @@ const serviceIcons = {
   "web-development": Code2,
 };
 
-const processIcons = [SearchCheck, PencilRuler, Sparkles, PackageCheck];
+const processIcons = [SearchCheck, PencilRuler, Workflow, PackageCheck];
 
 export function HomeExperience({ home }: HomeExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -219,9 +220,8 @@ export function HomeExperience({ home }: HomeExperienceProps) {
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 {home.announcement || home.heroEyebrow}
               </span>
-              <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
               <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-                Crafted with intent
+                Lagos, Nigeria
               </span>
             </div>
 
@@ -400,7 +400,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
           <div className="mt-12 grid gap-5 lg:grid-cols-3">
             {home.featuredServices.map((service, index) => {
               const ServiceIcon =
-                serviceIcons[service.slug as keyof typeof serviceIcons] || Sparkles;
+                serviceIcons[service.slug as keyof typeof serviceIcons] || Shapes;
 
               return (
                 <Link
@@ -500,7 +500,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
 
           <div className="mt-12 grid gap-4 md:grid-cols-4">
             {home.processSteps.map((step, index) => {
-              const ProcessIcon = processIcons[index] || Sparkles;
+              const ProcessIcon = processIcons[index] || Workflow;
 
               return (
                 <article

@@ -8,7 +8,7 @@ import {
   PackageCheck,
   RefreshCw,
   Rocket,
-  Sparkles,
+  Shapes,
 } from "lucide-react";
 import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
@@ -72,16 +72,15 @@ export default async function ServicesPage() {
             </h1>
           </div>
           <p className="max-w-xl text-base leading-8 text-muted md:justify-self-end md:text-lg">
-            Cre8iq connects visual design, product thinking, and frontend
-            execution. Each service is shaped around a clear goal and delivered
-            with care for the details people use.
+            I bring brand design, product interfaces, and frontend development
+            together when a project needs all three.
           </p>
         </div>
 
         <div className="mt-12 border-t border-border">
           {services.map((service, index) => {
             const ServiceIcon =
-              serviceIcons[service.slug as keyof typeof serviceIcons] || Sparkles;
+              serviceIcons[service.slug as keyof typeof serviceIcons] || Shapes;
 
             return (
               <Link
