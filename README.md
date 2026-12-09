@@ -618,9 +618,105 @@ Needs attention before Phase 9 completion:
 - Social media links.
 - Actual resume/CV file.
 - Real portfolio project content.
-- Real testimonials.
+- Whether to add verified client testimonials later.
 - Contact form provider.
 - Final hosting/domain choice.
+
+## Complete redesign workstream (2026-12-08)
+
+The redesign is being delivered in small checkpoints so existing routes, project content, and useful behavior can be preserved and reviewed as work progresses.
+
+### Checkpoint 1: Homepage first impression — implemented; visual review pending
+
+- Audited the existing Next.js 16 / React 19 / TypeScript / Tailwind setup, app routes, shared homepage experience, theme tokens, local content layer, and available project screenshots.
+- Confirmed the site already has Home, About, Services, service detail, Portfolio, project detail, and Contact routes, plus filtering, theme switching, GSAP motion, local project data, and existing contact links.
+- Searched 21st.dev for hero, portfolio, and services patterns. Reviewed the two-column editorial hero reference and its source; the responsive composition and project-led media treatment inform this first slice, while Cre8iq's fonts, tokens, content, and existing project assets remain in use.
+- Reworked the homepage hero into a two-column editorial introduction with a real featured project preview, clear contact/work actions, and compact existing stats.
+- Replaced the long hero headline and supporting copy with a concise statement about intentional design and functional technology.
+- `npm.cmd run lint` and `npm.cmd run build` passed after this slice; browser-level visual review is still pending.
+- The remaining route/content/integration audit and visual review are still pending.
+
+### Checkpoint 2: Portfolio archive — in progress
+
+- Replaced the archive's tall sidebar with compact discipline chips, an accessible service selector, a live result count, and a clear-filters action.
+- Changed the project archive to a varied-width grid while keeping each project's original content, images, filters, and detail route.
+- Reviewed the 21st.dev [Portfolio Showcase Grid](https://21st.dev/@uiable/components/block-portfolio-9), [Editorial Column Showcase](https://21st.dev/@abushaidislam7/components/editorial-column-showcase), and [Chip Group](https://21st.dev/@kuratlielia/components/chip-group) references. The varied grid and compact filter treatment informed the custom implementation; reference colors, sample projects, and dependencies were not carried over.
+- `npm.cmd run lint` and `npm.cmd run build` passed for this checkpoint; browser-level visual review is pending.
+
+### Checkpoint 3: Services overview — in progress
+
+- Reworked the service cards into numbered editorial rows with larger service titles and clearer hierarchy.
+- Kept each service's description, complete deliverables list, process steps, and existing detail route.
+- Changed the supporting fit cards to simple text-led columns and retained the contact and portfolio calls to action.
+- Reviewed the 21st.dev [Editorial service list](https://21st.dev/@ibrandify/components/editorial-service-list) against the existing page. Its numbered row structure informed the custom treatment; the catalog reported no free code retrievals remaining, so no component source was fetched or installed.
+- `npm.cmd run lint` and `npm.cmd run build` passed for this checkpoint; browser-level visual review is pending.
+
+### Checkpoint 4: About story — in progress
+
+- Reworked the page into a typographic introduction, three strengths, two design principles, a numbered process, and a compact tools index.
+- Preserved the existing factual scope, process descriptions, complete tools list, CV download behavior, and contact/portfolio calls to action.
+- Reviewed 21st.dev [About Section](https://21st.dev/@uilayout.contact/components/about-section), [The Blueprint of Digital Craft](https://21st.dev/@muhammad-binsalman/components/the-blueprint-of-digital-craft), and [About Page](https://21st.dev/@ruixen.ui/components/about-page) references. Their section hierarchy informed this custom layout; the catalog reported no free code retrievals remaining, so no source was fetched or installed.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed for this checkpoint; browser-level visual review is pending.
+
+### Checkpoint 5: Contact page — in progress
+
+- Reworked the contact page into a typographic introduction, prominent email and WhatsApp links, a numbered project-type list, and concise briefing guidance.
+- Preserved configured email and WhatsApp destinations, the CV download, Lagos location, project categories, and all guidance for starting an inquiry. No submission form was added because no form provider is configured.
+- Reviewed 21st.dev [Contact 01 - Project Inquiry Form](https://21st.dev/@shadcnspace/components/contact-01), [Contact Page](https://21st.dev/@shaban/components/contact-page), and [Weird Brief CTA](https://21st.dev/@kedhareswer/components/weird-brief-cta) references. The contact-details hierarchy informed this custom layout; the catalog reported no free code retrievals remaining, so no source was fetched or installed.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed for this checkpoint; browser-level visual review is pending.
+
+### Checkpoint 6: Shared navigation and footer — in progress
+
+- Tuned the floating header's width, spacing, and responsive breakpoint while preserving active-route states, the expandable mobile menu, theme toggle, and contact action.
+- Rebuilt the footer around the existing Cre8iq logo, route links, configured email and WhatsApp details, contact CTA, and the "Crafted with intent" brand line.
+- Reviewed 21st.dev [Navbar 1](https://21st.dev/@preetsuthar17/components/navbar-1), [Minimal Two-Column Footer](https://21st.dev/@ln-dev7/components/footer-17), and [Floating Nav](https://21st.dev/@ruixen.ui/components/floating-nav). The compact navigation and brand-plus-links footer structures informed the custom implementation; no external component source or dependencies were added.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed for this checkpoint; browser-level visual review remains pending.
+
+### Checkpoint 7: Project detail pages — in progress
+
+- Reshaped the shared project detail hero and metadata hierarchy, then gave overview, case study, solution, and handoff content a calmer editorial rhythm.
+- Kept all project data, image assets and captions, live website links, SEO metadata, case-study fields, simple-project details, related work, and contact actions intact.
+- Reviewed 21st.dev [Editorial Column Showcase](https://21st.dev/@abushaidislam7/components/editorial-column-showcase), [Portfolio Showcase Grid](https://21st.dev/@uiable/components/block-portfolio-9), and [Project Index](https://21st.dev/@ssychui/components/project-index). The editorial hierarchy informed this custom page treatment; no component source or dependencies were added.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed; Next.js statically generated the dynamic project routes. Browser-level visual review is pending.
+
+### Checkpoint 8: Service detail pages — in progress
+
+- Reworked the shared service detail template with an editorial service intro, service-specific summary and description, numbered deliverables and process, and a calmer related-work list.
+- Removed repeated generic audience copy; retained existing service data, metadata, static routes, related project matching, and contact/service navigation.
+- Reviewed 21st.dev [Editorial service list](https://21st.dev/@ibrandify/components/editorial-service-list), [Editorial Hero](https://21st.dev/@felipemenezes098/components/hero-05), and [Editorial Collage Hero](https://21st.dev/@felipemenezes098/components/hero-04). Their text hierarchy informed this custom implementation; no component source or dependencies were added.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed; Next.js statically generated all three service detail routes. Browser-level visual review is pending.
+
+### Checkpoint 9: Local route and shared-shell smoke review — in progress
+
+- Reused the running local Next.js development server and confirmed `200` responses with page titles for Home, About, Portfolio, CrowdLog detail, Services, all three service detail routes, and Contact.
+- Confirmed rendered homepage HTML includes the mobile-menu control, theme toggle, skip link, footer email, and "Crafted with intent" line; the Graphic Design detail HTML includes its real deliverables, process, and contact action.
+- This verified local routing and rendered HTML only. Responsive visual review in a browser remains pending because browser inspection tooling is not available in this session.
+
+### Checkpoint 10: Portfolio content integrity — in progress
+
+- Rechecked the project gallery assets against `public`: all 43 referenced image files exist, and all 43 have alt text.
+- Found and removed three unverified homepage testimonial quotes and names, along with the now-unused content type, getter, and carousel code.
+- Updated the homepage project count to derive from the current project list (11 entries) and corrected the content and deployment handover docs so they no longer direct editors to maintain removed testimonials.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed; the static build generated 24 routes.
+- Browser-level visual review remains pending.
+
+### Checkpoint 11: Keyboard and responsive navigation behavior — in progress
+
+- Audited focus-visible styles, button names and states, portfolio filter announcements, skip navigation, and reduced-motion handling across the updated interface.
+- Kept the mobile navigation's controlled element in the DOM while closed, added Escape-to-close behavior, and close it on browser back/forward navigation or when the viewport reaches the desktop navigation breakpoint.
+- Existing links inside the mobile menu continue to close it; current-page semantics, theme toggle, focus styles, and reduced-motion rules remain in place.
+- `npm.cmd run lint`, `npm.cmd run build`, and `git diff --check` passed. Keyboard behavior still needs browser-level manual verification.
+
+### Remaining redesign checkpoints
+
+1. Complete repository and content audit, including contact submission behavior, SEO, and all existing project details.
+2. Finish focused 21st.dev research for service, process, about, contact, navigation, and footer patterns.
+3. Document final palette, typography, spacing, layout, and motion decisions against the existing brand tokens.
+4. Confirm shared page architecture and preservation checks for project routes/content.
+5. Continue redesigning pages in small reviewable slices.
+6. Refine responsive behavior, accessibility, and interactions across all routes.
+7. Run project checks and inspect key routes and interactions; address findings.
+8. Record final changes, checks, and any external configuration still needed.
 
 ## Development Commands
 

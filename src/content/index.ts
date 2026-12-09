@@ -5,10 +5,8 @@ import {
   processSteps,
   portfolioProjects,
   services,
-  testimonials,
   type HomepageStat,
   type PortfolioProject,
-  type Testimonial,
 } from "@/content/local-content";
 
 export * from "@/content/local-content";
@@ -28,20 +26,24 @@ export type HomePageContent = {
   processSteps: typeof processSteps;
   featuredProjects: PortfolioProject[];
   featuredServices: SiteService[];
-  featuredTestimonials: Testimonial[];
 };
 
 const homeText = {
   heroEyebrow: "Brand, product & web design",
-  heroHeadline:
-    "I design brand visuals, product experiences, and websites that feel clear, beautiful, and built to work.",
+  heroHeadline: "Thoughtful design. Functional digital experiences.",
   heroSubtext:
-    "Cre8iq is my personal creative brand for thoughtful visual systems, intuitive digital products, and refined web experiences that help ideas look sharper and move with more confidence.",
+    "Cre8iq brings intentional visual design and practical technology together to make brands, products, and websites feel clearer, more distinctive, and ready to work.",
   primaryCtaText: "View selected work",
   primaryCtaLink: "/portfolio",
   secondaryCtaText: "Start a project",
   secondaryCtaLink: "/contact",
 };
+
+const homeFeaturedProjectSlugs = [
+  "bankers-cup",
+  "johnvents-apex-league-graphics",
+  "smart-factory-website-design",
+];
 
 export const getPortfolioProjects = cache(async function getPortfolioProjects() {
   return portfolioProjects;
@@ -70,26 +72,31 @@ export const getService = cache(async function getService(slug: string) {
   return serviceItems.find((service) => service.slug === slug);
 });
 
-export const getTestimonials = cache(async function getTestimonials() {
-  return testimonials;
-});
-
 export const getHomePageContent = cache(async function getHomePageContent(): Promise<HomePageContent> {
-  const [projects, serviceItems, testimonialItems] = await Promise.all([
+  const [projects, serviceItems] = await Promise.all([
     getPortfolioProjects(),
     getServices(),
-    getTestimonials(),
   ]);
 
   return {
     ...homeText,
-    stats: homepageStats,
+    stats: homepageStats.map((stat) =>
+      stat.label === "Selected projects"
+        ? { ...stat, value: String(projects.length).padStart(2, "0") }
+        : stat,
+    ),
     processSteps,
-    featuredProjects: getFeaturedItems(projects, 3),
+    featuredProjects: getHomeFeaturedProjects(projects),
     featuredServices: getFeaturedItems(serviceItems, 3),
-    featuredTestimonials: getFeaturedItems(testimonialItems, 3),
   };
 });
+
+function getHomeFeaturedProjects(projects: readonly PortfolioProject[]) {
+  return homeFeaturedProjectSlugs.flatMap((slug) => {
+    const project = projects.find((item) => item.slug === slug);
+    return project ? [project] : [];
+  });
+}
 
 function getFeaturedItems<T>(items: readonly T[], count: number) {
   const featured = items.filter(

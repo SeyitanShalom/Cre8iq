@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  BriefcaseBusiness,
-  FileText,
-  Filter,
-  FolderKanban,
-  Layers3,
-  X,
-} from "lucide-react";
+import { Filter, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ProjectCard } from "@/components/project-card";
 import type { PortfolioProject } from "@/content";
@@ -42,61 +35,34 @@ export function PortfolioBrowser({
   const caseStudyCount = projects.filter(
     (project) => project.format === "Case study",
   ).length;
-  const simpleProjectCount = projects.length - caseStudyCount;
   const hasActiveFilters =
     activeCategory !== allFilter || activeService !== allFilter;
 
   return (
-    <div className="mt-12 grid gap-8 lg:grid-cols-[18rem_1fr] lg:items-start">
-      <aside className="interactive-card cre8iq-glass-card rounded-lg p-5 lg:sticky lg:top-24">
-        <div>
-          <div className="flex items-center gap-3">
-            <FolderKanban aria-hidden="true" className="h-5 w-5 text-accent" />
-            <p className="text-sm font-semibold uppercase text-muted">
-              Portfolio system
-            </p>
-          </div>
-          <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-            <Stat
-              icon={BriefcaseBusiness}
-              value={projects.length.toString().padStart(2, "0")}
-              label="Projects"
-            />
-            <Stat
-              icon={FileText}
-              value={caseStudyCount.toString().padStart(2, "0")}
-              label="Case studies"
-            />
-            <Stat
-              icon={Layers3}
-              value={simpleProjectCount.toString().padStart(2, "0")}
-              label="Simple"
-            />
-          </div>
-        </div>
-
+    <div className="mt-8">
+      <div className="grid gap-6 border-b border-border pb-6 lg:grid-cols-[1fr_auto] lg:items-end">
         <FilterGroup
-          className="mt-8"
           label="Discipline"
           options={[allFilter, ...categories]}
           value={activeCategory}
           onChange={setActiveCategory}
         />
 
-        <FilterGroup
-          className="mt-8"
-          label="Service"
-          options={[allFilter, ...services]}
-          value={activeService}
-          onChange={setActiveService}
-        />
-      </aside>
-
-      <div>
-        <div className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
-          <p className="text-base font-semibold text-muted" aria-live="polite">
-            Showing {filteredProjects.length} of {projects.length} projects
-          </p>
+        <div className="flex flex-wrap items-end gap-4 sm:gap-6">
+          <label className="grid min-w-52 gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+            Service
+            <select
+              value={activeService}
+              onChange={(event) => setActiveService(event.target.value)}
+              className="min-h-11 rounded-md border border-border bg-background px-3 text-sm font-medium normal-case tracking-normal text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              {[allFilter, ...services].map((service) => (
+                <option key={service} value={service}>
+                  {service === allFilter ? "All services" : service}
+                </option>
+              ))}
+            </select>
+          </label>
           {hasActiveFilters ? (
             <button
               type="button"
@@ -111,45 +77,40 @@ export function PortfolioBrowser({
             </button>
           ) : null}
         </div>
-
-        {filteredProjects.length > 0 ? (
-          <div className="mt-6 grid gap-5 lg:grid-cols-2">
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        ) : (
-          <div className="motion-soft cre8iq-glass-card mt-6 rounded-lg p-8">
-            <h2 className="font-heading text-2xl font-semibold">
-              No projects match those filters yet.
-            </h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
-              The local content files make this archive easy to expand. Clear
-              one filter to browse the current projects.
-            </p>
-          </div>
-        )}
       </div>
-    </div>
-  );
-}
 
-function Stat({
-  icon: Icon,
-  value,
-  label,
-}: {
-  icon: typeof BriefcaseBusiness;
-  value: string;
-  label: string;
-}) {
-  return (
-    <div className="cre8iq-panel rounded-md px-2 py-3">
-      <Icon aria-hidden="true" className="mx-auto mb-2 h-4 w-4 text-accent" />
-      <p className="font-heading text-xl font-semibold text-accent-strong dark:text-accent">
-        {value}
-      </p>
-      <p className="mt-1 text-xs font-semibold text-muted">{label}</p>
+      <div className="flex flex-col justify-between gap-3 py-5 text-sm sm:flex-row sm:items-center">
+        <p className="font-semibold text-muted" aria-live="polite">
+          Showing {filteredProjects.length} of {projects.length} projects
+        </p>
+        <div className="flex flex-wrap gap-x-5 gap-y-2 text-muted">
+          <span>{caseStudyCount} case studies</span>
+          <span>{categories.length} disciplines</span>
+        </div>
+      </div>
+
+      {filteredProjects.length > 0 ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {filteredProjects.map((project, index) => {
+            return (
+              <ProjectCard
+                key={project.slug}
+                project={project}
+                featured={index === 0}
+              />
+            );
+          })}
+        </div>
+      ) : (
+        <div className="motion-soft mt-6 rounded-lg border border-border bg-surface p-8">
+          <h2 className="font-heading text-2xl font-semibold">
+            No projects match those filters yet.
+          </h2>
+          <p className="mt-3 max-w-2xl text-base leading-7 text-muted">
+            Clear one filter to browse the current projects.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -171,9 +132,15 @@ function FilterGroup({
     <div className={className}>
       <div className="flex items-center gap-2">
         <Filter aria-hidden="true" className="h-4 w-4 text-accent" />
-        <p className="text-sm font-semibold uppercase text-muted">{label}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+          {label}
+        </p>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2 lg:grid">
+      <div
+        role="group"
+        aria-label={`Filter projects by ${label.toLowerCase()}`}
+        className="mt-3 flex flex-wrap gap-2"
+      >
         {options.map((option) => {
           const isActive = option === value;
 
@@ -183,10 +150,10 @@ function FilterGroup({
               type="button"
               aria-pressed={isActive}
               onClick={() => onChange(option)}
-              className={`button-lift min-h-10 rounded-md border px-3 text-left text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`button-lift min-h-10 rounded-md border px-4 text-left text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
                   ? "border-accent bg-accent text-deep-navy"
-                  : "border-border bg-background text-muted hover:border-accent hover:text-foreground"
+                  : "border-border bg-transparent text-muted hover:border-accent hover:text-foreground"
               }`}
             >
               {option}

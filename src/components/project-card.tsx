@@ -12,9 +12,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
   return (
     <Link
       href={`/portfolio/${project.slug}`}
-      className={`interactive-card cre8iq-glass-card group grid gap-5 rounded-lg p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-        featured ? "lg:grid-cols-[0.95fr_1.05fr] lg:items-center" : ""
-      }`}
+      className="interactive-card group grid content-start rounded-lg border border-border bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
     >
       <ProjectVisual
         title={project.title}
@@ -25,10 +23,11 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
         imageAlt={project.imageAlt}
         imageWidth={project.imageWidth}
         imageHeight={project.imageHeight}
+        imageCover
         priority={featured}
-        compact={!featured}
+        compact
       />
-      <div className="p-1">
+      <div className="p-5 sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent-strong dark:text-accent">
             <BriefcaseBusiness aria-hidden="true" className="h-4 w-4" />
@@ -39,7 +38,7 @@ export function ProjectCard({ project, featured = false }: ProjectCardProps) {
             {project.format}
           </span>
         </div>
-        <h2 className="mt-3 font-heading text-2xl font-semibold leading-tight">
+        <h2 className="card-title-motion mt-3 font-heading text-2xl font-semibold leading-tight">
           {project.title}
         </h2>
         <p className="mt-4 text-base leading-7 text-muted">

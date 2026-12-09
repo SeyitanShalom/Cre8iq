@@ -8,15 +8,6 @@ export type ProcessStep = {
   description: string;
 };
 
-export type Testimonial = {
-  quote: string;
-  name: string;
-  role: string;
-  avatarUrl?: string;
-  avatarAlt?: string;
-  featured?: boolean;
-};
-
 export type SiteService = {
   title: string;
   slug: string;
@@ -30,7 +21,7 @@ export type SiteService = {
 
 export const homepageStats: HomepageStat[] = [
   { value: "03", label: "Core creative disciplines" },
-  { value: "10", label: "Selected projects" },
+  { value: "11", label: "Selected projects" },
   { value: "01", label: "Personal brand with a focused premium direction" },
 ];
 
@@ -132,27 +123,6 @@ export const services: SiteService[] = [
       "Connect content and interactions",
       "Test, polish, and prepare for launch",
     ],
-  },
-];
-
-export const testimonials: Testimonial[] = [
-  {
-    quote:
-      "Cre8iq brought structure and taste to the visual direction. The final work felt premium without feeling distant.",
-    name: "Maya Okafor",
-    role: "Founder, Aurelia Studio",
-  },
-  {
-    quote:
-      "The interface direction was calm, sharp, and easy to follow. It made the product feel much more trustworthy.",
-    name: "Daniel Ibe",
-    role: "Product Lead, FluxPay",
-  },
-  {
-    quote:
-      "The website concept felt clean and intentional from the first screen. It gave the brand a stronger digital presence.",
-    name: "Tomi Adewale",
-    role: "Creative Director, Northline",
   },
 ];
 

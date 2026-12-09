@@ -9,17 +9,17 @@
   --brand-deep-teal: #00575c;
   --brand-ice: #e3feff;
   --brand-white: #ffffff;
-  --background: #080e1d;
+  --background: #07111f;
   --gradient-teal: color-mix(
     in srgb,
     var(--brand-teal) 60%,
     var(--brand-deep-teal) 40%
   );
   --foreground: var(--brand-white);
-  --surface: color-mix(in srgb, var(--brand-navy) 88%, var(--brand-deep-teal));
-  --surface-strong: var(--brand-deep-teal);
-  --muted: color-mix(in srgb, var(--brand-white) 68%, var(--brand-deep-teal));
-  --border: color-mix(in srgb, var(--brand-white) 16%, transparent);
+  --surface: #0d1c2b;
+  --surface-strong: #17334a;
+  --muted: #b3c1cf;
+  --border: color-mix(in srgb, var(--brand-white) 14%, transparent);
   --accent: var(--brand-teal);
   --accent-strong: var(--brand-deep-teal);
   --deep-navy: var(--brand-navy);
@@ -28,12 +28,11 @@
   --doodle-accent: color-mix(in srgb, var(--brand-teal) 64%, transparent);
   --doodle-muted: color-mix(in srgb, var(--brand-teal) 32%, transparent);
   --doodle-opacity: 0.86;
-  --glass-fill: color-mix(in srgb, var(--surface) 68%, transparent);
-  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 28%, var(--surface));
-  --glass-highlight: color-mix(in srgb, var(--pure-white) 24%, transparent);
-  --glass-border: color-mix(in srgb, var(--pure-white) 22%, var(--accent) 14%);
-  --glass-shadow: color-mix(in srgb, var(--deep-navy) 30%, transparent);
-  --glass-tint: color-mix(in srgb, var(--gradient-teal) 13%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 62%, var(--surface));
+  --glass-highlight: color-mix(in srgb, var(--pure-white) 9%, transparent);
+  --glass-border: color-mix(in srgb, var(--pure-white) 18%, var(--accent) 7%);
+  --glass-shadow: color-mix(in srgb, var(--deep-navy) 44%, transparent);
   color-scheme: dark;
 }
 
@@ -52,22 +51,21 @@
   --doodle-accent: color-mix(in srgb, var(--brand-teal) 60%, transparent);
   --doodle-muted: color-mix(in srgb, var(--brand-teal) 30%, transparent);
   --doodle-opacity: 0.66;
-  --glass-fill: color-mix(in srgb, var(--surface) 76%, transparent);
-  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 46%, var(--surface));
-  --glass-highlight: color-mix(in srgb, var(--pure-white) 62%, transparent);
-  --glass-border: color-mix(in srgb, var(--brand-deep-teal) 16%, var(--pure-white) 26%);
-  --glass-shadow: color-mix(in srgb, var(--deep-navy) 13%, transparent);
-  --glass-tint: color-mix(in srgb, var(--gradient-teal) 9%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 84%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 58%, var(--surface));
+  --glass-highlight: color-mix(in srgb, var(--pure-white) 48%, transparent);
+  --glass-border: color-mix(in srgb, var(--brand-deep-teal) 18%, var(--pure-white) 28%);
+  --glass-shadow: color-mix(in srgb, var(--deep-navy) 15%, transparent);
   color-scheme: light;
 }
 
 :root[data-theme="dark"] {
-  --background: #080e1d;
+  --background: #07111f;
   --foreground: var(--brand-white);
-  --surface: color-mix(in srgb, var(--brand-navy) 88%, var(--brand-deep-teal));
-  --surface-strong: var(--brand-deep-teal);
-  --muted: color-mix(in srgb, var(--brand-white) 68%, var(--brand-deep-teal));
-  --border: color-mix(in srgb, var(--brand-white) 16%, transparent);
+  --surface: #0d1c2b;
+  --surface-strong: #17334a;
+  --muted: #b3c1cf;
+  --border: color-mix(in srgb, var(--brand-white) 14%, transparent);
   --accent: var(--brand-teal);
   --accent-strong: var(--brand-deep-teal);
   --deep-navy: var(--brand-navy);
@@ -76,35 +74,33 @@
   --doodle-accent: color-mix(in srgb, var(--brand-teal) 64%, transparent);
   --doodle-muted: color-mix(in srgb, var(--brand-teal) 32%, transparent);
   --doodle-opacity: 0.86;
-  --glass-fill: color-mix(in srgb, var(--surface) 68%, transparent);
-  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 28%, var(--surface));
-  --glass-highlight: color-mix(in srgb, var(--pure-white) 24%, transparent);
-  --glass-border: color-mix(in srgb, var(--pure-white) 22%, var(--accent) 14%);
-  --glass-shadow: color-mix(in srgb, var(--deep-navy) 30%, transparent);
-  --glass-tint: color-mix(in srgb, var(--gradient-teal) 13%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 82%, transparent);
+  --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 62%, var(--surface));
+  --glass-highlight: color-mix(in srgb, var(--pure-white) 9%, transparent);
+  --glass-border: color-mix(in srgb, var(--pure-white) 18%, var(--accent) 7%);
+  --glass-shadow: color-mix(in srgb, var(--deep-navy) 44%, transparent);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
-    --background: #080e1d;
+    --background: #07111f;
     --foreground: var(--brand-white);
-    --surface: color-mix(in srgb, var(--brand-navy) 88%, var(--brand-deep-teal));
-    --surface-strong: var(--brand-deep-teal);
-    --muted: color-mix(in srgb, var(--brand-white) 68%, var(--brand-deep-teal));
-    --border: color-mix(in srgb, var(--brand-white) 16%, transparent);
+    --surface: #0d1c2b;
+    --surface-strong: #17334a;
+    --muted: #b3c1cf;
+    --border: color-mix(in srgb, var(--brand-white) 14%, transparent);
     --accent: var(--brand-teal);
     --accent-strong: var(--brand-deep-teal);
     --doodle-line: color-mix(in srgb, var(--brand-teal) 48%, transparent);
     --doodle-accent: color-mix(in srgb, var(--brand-teal) 64%, transparent);
     --doodle-muted: color-mix(in srgb, var(--brand-teal) 32%, transparent);
     --doodle-opacity: 0.86;
-    --glass-fill: color-mix(in srgb, var(--surface) 68%, transparent);
-    --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 28%, var(--surface));
-    --glass-highlight: color-mix(in srgb, var(--pure-white) 24%, transparent);
-    --glass-border: color-mix(in srgb, var(--pure-white) 22%, var(--accent) 14%);
-    --glass-shadow: color-mix(in srgb, var(--deep-navy) 30%, transparent);
-    --glass-tint: color-mix(in srgb, var(--gradient-teal) 13%, transparent);
+    --glass-fill: color-mix(in srgb, var(--surface) 82%, transparent);
+    --glass-fill-strong: color-mix(in srgb, var(--surface-strong) 62%, var(--surface));
+    --glass-highlight: color-mix(in srgb, var(--pure-white) 9%, transparent);
+    --glass-border: color-mix(in srgb, var(--pure-white) 18%, var(--accent) 7%);
+    --glass-shadow: color-mix(in srgb, var(--deep-navy) 44%, transparent);
     color-scheme: dark;
   }
 }
@@ -443,49 +439,18 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background:
-    linear-gradient(
-      150deg,
-      var(--glass-highlight),
-      transparent 30%
-    ),
-    linear-gradient(
-      125deg,
-      var(--glass-tint),
-      transparent 48%
-    ),
-    var(--glass-fill) !important;
+  background: var(--glass-fill) !important;
   border-color: var(--glass-border) !important;
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 color-mix(in srgb, var(--deep-navy) 10%, transparent),
-    0 18px 54px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(12px) saturate(1.18);
-  backdrop-filter: blur(12px) saturate(1.18);
+    0 14px 38px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
   transition:
     transform 220ms ease,
     border-color 220ms ease,
     background-color 220ms ease,
     box-shadow 220ms ease;
-}
-
-.interactive-card::before {
-  position: absolute;
-  inset: -1px;
-  z-index: 0;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(
-      120deg,
-      transparent,
-      color-mix(in srgb, var(--gradient-teal) 18%, transparent) 34%,
-      color-mix(in srgb, var(--gradient-teal) 18%, transparent) 48%,
-      transparent
-    );
-  background-size: 220% 220%;
-  opacity: 0.34;
-  transition: opacity 220ms ease;
 }
 
 .interactive-card > * {
@@ -494,20 +459,12 @@ a {
 }
 
 .interactive-card:hover {
-  transform: translateY(-3px);
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--glass-border)) !important;
+  transform: translateY(-5px) scale(1.008);
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--glass-border)) !important;
   box-shadow:
-    inset 0 1px 0 color-mix(in srgb, var(--pure-white) 34%, transparent),
-    inset 0 -1px 0 color-mix(in srgb, var(--deep-navy) 12%, transparent),
-    0 24px 68px color-mix(in srgb, var(--accent) 14%, var(--glass-shadow));
-}
-
-.interactive-card:hover::before {
-  opacity: 0.72;
-}
-
-:root[data-theme="dark"] .interactive-card:hover {
-  box-shadow: 0 18px 50px color-mix(in srgb, var(--deep-navy) 44%, transparent);
+    inset 0 1px 0 var(--glass-highlight),
+    0 14px 30px color-mix(in srgb, var(--glass-shadow) 88%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .button-lift {
@@ -521,7 +478,7 @@ a {
 
 .button-lift:hover {
   transform: translateY(-1px);
-  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 24%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .text-link-motion {
@@ -547,9 +504,27 @@ a {
     filter 260ms ease;
 }
 
+.mockup-surface--image {
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.group:hover .mockup-surface--image,
+.group:focus-visible .mockup-surface--image {
+  transform: scale(1.025);
+}
+
 .group:hover .mockup-surface:not(.mockup-surface--image) {
   transform: scale(1.015);
   filter: saturate(1.08);
+}
+
+.card-title-motion {
+  transition: color 200ms ease;
+}
+
+.group:hover .card-title-motion,
+.group:focus-visible .card-title-motion {
+  color: var(--accent-strong);
 }
 
 .loading-shimmer {
@@ -589,42 +564,13 @@ a {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background:
-    linear-gradient(
-      145deg,
-      var(--glass-highlight),
-      transparent 30%
-    ),
-    linear-gradient(
-      115deg,
-      var(--glass-tint),
-      transparent 40%
-    ),
-    var(--glass-fill);
-  border-color: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 color-mix(in srgb, var(--deep-navy) 12%, transparent),
-    0 22px 66px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(16px) saturate(1.2);
-  backdrop-filter: blur(16px) saturate(1.2);
-}
-
-.cre8iq-glass::before {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--pure-white) 18%, transparent),
-      transparent 26% 74%,
-      color-mix(in srgb, var(--gradient-teal) 12%, transparent)
-    );
-  opacity: 0.56;
+    0 14px 42px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
 }
 
 .cre8iq-glass > * {
@@ -633,89 +579,42 @@ a {
 }
 
 .cre8iq-panel {
-  border: 1px solid var(--border);
-  background:
-    linear-gradient(
-      145deg,
-      var(--glass-highlight),
-      transparent 32%
-    ),
-    linear-gradient(
-      120deg,
-      var(--glass-tint),
-      transparent 60%
-    ),
-    color-mix(in srgb, var(--glass-fill-strong) 78%, transparent);
-  border-color: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill-strong);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 color-mix(in srgb, var(--deep-navy) 9%, transparent),
-    0 16px 42px color-mix(in srgb, var(--glass-shadow) 72%, transparent);
-  -webkit-backdrop-filter: blur(10px) saturate(1.14);
-  backdrop-filter: blur(10px) saturate(1.14);
+    0 12px 32px color-mix(in srgb, var(--glass-shadow) 76%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.06);
+  backdrop-filter: blur(8px) saturate(1.06);
 }
 
 .cre8iq-panel:hover {
-  border-color: color-mix(in srgb, var(--accent) 58%, var(--glass-border));
-  background:
-    linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--pure-white) 28%, transparent),
-      transparent 32%
-    ),
-    color-mix(
-      in srgb,
-      var(--glass-fill-strong) 88%,
-      var(--gradient-teal) 12%
-    );
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--glass-border));
 }
 
 .cre8iq-glass-card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid var(--border);
-  background:
-    linear-gradient(
-      150deg,
-      var(--glass-highlight),
-      transparent 30%
-    ),
-    linear-gradient(
-      118deg,
-      var(--glass-tint),
-      transparent 54%
-    ),
-    var(--glass-fill);
-  border-color: var(--glass-border);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-fill);
   box-shadow:
     inset 0 1px 0 var(--glass-highlight),
-    inset 0 -1px 0 color-mix(in srgb, var(--deep-navy) 10%, transparent),
-    0 20px 62px var(--glass-shadow);
-  -webkit-backdrop-filter: blur(12px) saturate(1.18);
-  backdrop-filter: blur(12px) saturate(1.18);
+    0 14px 38px var(--glass-shadow);
+  -webkit-backdrop-filter: blur(10px) saturate(1.08);
+  backdrop-filter: blur(10px) saturate(1.08);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease;
 }
 
-.cre8iq-glass-card::after {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  content: "";
-  background:
-    linear-gradient(
-      115deg,
-      transparent,
-      color-mix(in srgb, var(--gradient-teal) 16%, transparent) 38%,
-      color-mix(in srgb, var(--gradient-teal) 16%, transparent) 52%,
-      transparent
-    );
-  opacity: 0.2;
-  transition: opacity 260ms ease;
-}
-
-.cre8iq-glass-card:hover::after {
-  opacity: 0.58;
+.cre8iq-glass-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--glass-border));
+  box-shadow:
+    inset 0 1px 0 var(--glass-highlight),
+    0 14px 30px color-mix(in srgb, var(--glass-shadow) 88%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 14%, transparent);
 }
 
 .cre8iq-glass-card > * {
@@ -728,13 +627,7 @@ a {
   .cre8iq-glass,
   .cre8iq-panel,
   .cre8iq-glass-card {
-    background:
-      linear-gradient(
-        145deg,
-        color-mix(in srgb, var(--pure-white) 12%, transparent),
-        color-mix(in srgb, var(--gradient-teal) 8%, transparent) 42%,
-        color-mix(in srgb, var(--surface) 92%, var(--background))
-      ) !important;
+    background: var(--glass-fill) !important;
   }
 }
 
@@ -905,9 +798,7 @@ a {
 
   .cre8iq-doodle-field::before,
   .cre8iq-doodle-field::after,
-  .cre8iq-doodle-item,
-  .interactive-card::before,
-  .cre8iq-glass-card::after {
+  .cre8iq-doodle-item {
     animation: none;
   }
 }

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { CtaBand } from "@/components/cta-band";
 import { PortfolioBrowser } from "@/components/portfolio-browser";
-import { SectionIntro } from "@/components/section-intro";
 import { getPortfolioProjects } from "@/content";
 import {
   getProjectCategories,
@@ -22,12 +21,24 @@ export default async function PortfolioPage() {
 
   return (
     <>
-      <section className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:px-14">
-        <SectionIntro
-          eyebrow="Portfolio"
-          title="Selected work across brand visuals, product design, and web development."
-          description="A focused archive of visual systems, product concepts, and refined web experiences, shaped to show both the thinking and the finish."
-        />
+      <section className="mx-auto w-full max-w-7xl px-6 pb-20 pt-16 sm:px-10 lg:px-14 lg:pt-20">
+        <div className="grid gap-8 border-b border-border pb-10 md:grid-cols-[1.15fr_0.85fr] md:items-end md:gap-12">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              Portfolio <span aria-hidden="true" className="px-2 text-muted">/</span>
+              {projects.length.toString().padStart(2, "0")} projects
+            </p>
+            <h1 className="mt-5 max-w-4xl font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.04em] sm:text-5xl md:text-6xl">
+              Selected work,
+              <br />
+              made with <span className="text-muted">intention.</span>
+            </h1>
+          </div>
+          <p className="max-w-xl text-base leading-8 text-muted md:justify-self-end md:text-lg">
+            Work across brand visuals, product design, and web development. Browse
+            by discipline or service, then open a project to explore its details.
+          </p>
+        </div>
 
         <PortfolioBrowser
           projects={projects}

@@ -81,7 +81,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   return (
     <>
-      <section className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 sm:px-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-14">
+      <section className="mx-auto grid w-full max-w-7xl gap-10 px-6 pb-16 pt-20 sm:px-10 sm:pb-20 sm:pt-28 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:px-14 lg:pt-32">
         <div>
           <Link
             href="/portfolio"
@@ -89,22 +89,21 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           >
             Back to portfolio
           </Link>
-          <div className="mt-6 flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-accent px-3 py-1 text-sm font-semibold text-deep-navy">
-              {project.format}
-            </span>
-            <span className="text-sm font-semibold text-muted">
-              {project.category} / {project.year}
-            </span>
+          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm font-semibold text-muted">
+            <span className="text-accent-strong dark:text-accent">{project.category}</span>
+            <span aria-hidden="true">/</span>
+            <span>{project.format}</span>
+            <span aria-hidden="true">/</span>
+            <span>{project.year}</span>
           </div>
-          <h1 className="mt-5 font-heading text-4xl font-semibold leading-tight sm:text-5xl">
+          <h1 className="mt-5 font-heading text-5xl font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-7xl">
             {project.title}
           </h1>
-          <p className="mt-6 text-lg leading-8 text-muted">
+          <p className="mt-6 max-w-2xl text-lg leading-8 text-muted">
             {project.summary}
           </p>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="mt-9 grid gap-4 sm:grid-cols-3 sm:gap-5">
             <MetaBlock label="Client" value={project.client} />
             <MetaBlock label="Role" value={project.role} />
             <MetaBlock label="Primary service" value={project.services[0]} />
@@ -115,7 +114,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               href={project.websiteUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="button-lift mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-md bg-accent px-6 text-base font-semibold text-deep-navy hover:bg-accent-strong hover:text-pure-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="button-lift mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent px-6 text-base font-semibold text-deep-navy hover:bg-accent-strong hover:text-pure-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               Visit live website
               <ExternalLink aria-hidden="true" className="h-4 w-4" />
@@ -136,8 +135,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         />
       </section>
 
-      <section className="border-y border-border">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-6 py-14 sm:px-10 lg:grid-cols-4 lg:px-14">
+      <section className="border-y border-border bg-surface/35">
+        <div className="mx-auto grid w-full max-w-7xl gap-x-8 gap-y-10 px-6 py-14 sm:grid-cols-2 sm:px-10 lg:grid-cols-4 lg:gap-x-10 lg:px-14">
           <NarrativeBlock title="Overview" body={project.overview} />
           <NarrativeBlock title="Challenge" body={project.challenge} />
           <NarrativeBlock title="Direction" body={project.direction} />
@@ -145,13 +144,13 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-6 py-18 sm:px-10 lg:px-14">
+      <section className="mx-auto w-full max-w-7xl px-6 py-18 sm:px-10 sm:py-24 lg:px-14">
         <div className="flex flex-col justify-between gap-6 border-b border-border pb-8 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <p className="text-base font-semibold text-accent-strong dark:text-accent">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-strong dark:text-accent">
               Project gallery
             </p>
-            <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight">
+            <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight sm:text-5xl">
               A closer look at the project&apos;s visual work.
             </h2>
           </div>
@@ -167,7 +166,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </div>
         </div>
 
-        <div className="mt-8">
+          <div className="mt-10">
           <ProjectGallery project={project} />
         </div>
       </section>
@@ -247,12 +246,12 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
 
   return (
     <section className="border-t border-border">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-18 sm:px-10 lg:grid-cols-[0.74fr_1.26fr] lg:px-14">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-18 sm:px-10 sm:py-24 lg:grid-cols-[0.74fr_1.26fr] lg:gap-16 lg:px-14">
         <div>
-          <p className="text-base font-semibold text-accent-strong dark:text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-strong dark:text-accent">
             Case study
           </p>
-          <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight">
+          <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight sm:text-5xl">
             The thinking behind the finished direction.
           </h2>
 
@@ -260,7 +259,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
             {project.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="interactive-card rounded-lg border border-border bg-surface p-5 hover:border-accent"
+                className="border-t border-border py-5 first:border-t-0"
               >
                 <p className="font-heading text-3xl font-semibold text-accent-strong dark:text-accent">
                   {metric.value}
@@ -274,7 +273,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
         </div>
 
         <div className="grid gap-5">
-          <article className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent">
+          <article className="border-y border-border py-6">
             <h3 className="font-heading text-2xl font-semibold">Goals</h3>
             <ul className="mt-5 grid gap-3">
               {project.goals.map((goal) => (
@@ -288,7 +287,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
             </ul>
           </article>
 
-          <article className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent">
+          <article className="border-y border-border py-6">
             <h3 className="font-heading text-2xl font-semibold">Process</h3>
             <ol className="mt-5 grid gap-4">
               {caseStudy.process.map((step, index) => (
@@ -305,7 +304,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
             </ol>
           </article>
 
-          <article className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent">
+          <article className="border-y border-border py-6">
             <h3 className="font-heading text-2xl font-semibold">Solution</h3>
             <p className="mt-4 text-base leading-7 text-muted">
               {caseStudy.solution}
@@ -314,7 +313,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
               {caseStudy.results.map((result) => (
                 <p
                   key={result}
-                  className="rounded-md border border-border bg-background p-4 text-sm font-semibold leading-6 text-muted"
+                  className="border-l-2 border-accent py-1 pl-4 text-sm font-semibold leading-6 text-muted"
                 >
                   {result}
                 </p>
@@ -326,7 +325,7 @@ function CaseStudyLayout({ project }: { project: PortfolioProject }) {
             {caseStudy.sections.map((section) => (
               <article
                 key={section.title}
-                className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent"
+                className="border-t border-border py-6 first:border-t-0"
               >
                 <h3 className="font-heading text-2xl font-semibold">
                   {section.title}
@@ -362,9 +361,9 @@ function SimpleProjectLayout({ project }: { project: PortfolioProject }) {
 
   return (
     <section className="border-t border-border">
-      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-18 sm:px-10 lg:grid-cols-[0.78fr_1.22fr] lg:px-14">
+      <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-18 sm:px-10 sm:py-24 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 lg:px-14">
         <div>
-          <p className="text-base font-semibold text-accent-strong dark:text-accent">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent-strong dark:text-accent">
             Simple project
           </p>
           <h2 className="mt-4 font-heading text-4xl font-semibold leading-tight">
@@ -400,7 +399,7 @@ function DetailList({
   }
 
   return (
-    <article className="interactive-card rounded-lg border border-border bg-surface p-6 hover:border-accent">
+    <article className="border-t border-border pt-5">
       <h3 className="font-heading text-2xl font-semibold">{title}</h3>
       <ul className={`mt-5 ${compact ? "flex flex-wrap gap-2" : "grid gap-3"}`}>
         {items.map((item) => (

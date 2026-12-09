@@ -4,7 +4,7 @@ This portfolio now uses local TypeScript files as its content system. No third-p
 
 ## Main Content Files
 
-- Homepage text, stats, process, tools, services, testimonials, and portfolio projects: `src/content/local-content.ts`
+- Homepage text, stats, process, tools, services, and portfolio projects: `src/content/local-content.ts`
 - Content getter functions used by pages: `src/content/index.ts`
 - Contact details, navigation, and resume path: `src/lib/site.ts`
 - Resume/CV file: `public/resume/`

@@ -48,7 +48,7 @@ $env:SMOKE_BASE_URL="https://your-production-domain.com"; npm run smoke
 ## Phase 9 Handover Checks
 
 - Read `CONTENT_GUIDE.md` before adding live content.
-- Add live services, projects, testimonials, and homepage content in `src/content/local-content.ts`.
+- Review services, projects, and homepage content in `src/content/local-content.ts` before launch; only publish verified content.
 - Replace the resume/CV placeholder in `public/resume/`.
 - Re-run `npm run preflight` after production environment variables are set.
 - Run the deployed smoke test with `SMOKE_BASE_URL` set to the production URL.
@@ -67,6 +67,6 @@ $env:SMOKE_BASE_URL="https://your-production-domain.com"; npm run smoke
 ## Known Launch Blockers
 
 - Replace the placeholder resume/CV file.
-- Add real portfolio projects and testimonials in the local content file.
+- Confirm the portfolio entries are current and verified.
 - Add final social links when available.
 - Decide the contact form provider if a full form is needed instead of email/WhatsApp CTAs.

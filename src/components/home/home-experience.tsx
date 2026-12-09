@@ -11,12 +11,11 @@ import {
   PackageCheck,
   Palette,
   PencilRuler,
-  Quote,
   SearchCheck,
   Sparkles,
 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { ProjectVisual } from "@/components/project-visual";
 import type { HomePageContent, PortfolioProject } from "@/content";
 
@@ -34,8 +33,6 @@ const processIcons = [SearchCheck, PencilRuler, Sparkles, PackageCheck];
 
 export function HomeExperience({ home }: HomeExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const testimonialRef = useRef<HTMLDivElement>(null);
-  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const headlineLines = useMemo(
     () => splitIntoLines(home.heroHeadline, 3),
     [home.heroHeadline],
@@ -47,7 +44,6 @@ export function HomeExperience({ home }: HomeExperienceProps) {
         .filter(Boolean),
     [home.heroSubtext],
   );
-  const activeQuote = home.featuredTestimonials[activeTestimonial];
   const spotlightProject = home.featuredProjects[0];
 
   useEffect(() => {
@@ -214,50 +210,24 @@ export function HomeExperience({ home }: HomeExperienceProps) {
     };
   }, []);
 
-  useEffect(() => {
-    if (home.featuredTestimonials.length < 2) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setActiveTestimonial(
-        (current) => (current + 1) % home.featuredTestimonials.length,
-      );
-    }, 6200);
-
-    return () => window.clearInterval(interval);
-  }, [home.featuredTestimonials.length]);
-
-  useEffect(() => {
-    const quote = testimonialRef.current;
-
-    if (!quote || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    gsap.fromTo(
-      quote,
-      { autoAlpha: 0, y: 14 },
-      { autoAlpha: 1, y: 0, duration: 0.72, ease: "power3.out" },
-    );
-  }, [activeTestimonial]);
-
   return (
     <div ref={rootRef} className="text-foreground">
-      <section className="relative flex min-h-screen items-center overflow-hidden px-6 pb-14 pt-32 sm:px-10 lg:px-14">
-        <div className="relative z-10 mx-auto flex min-h-[calc(100vh-12rem)] w-full max-w-7xl flex-col justify-between">
-          <div>
+      <section className="relative overflow-hidden px-6 pb-16 pt-32 sm:px-10 sm:pb-20 lg:px-14 lg:pt-36">
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl gap-12 lg:min-h-[calc(100svh-11rem)] lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
+          <div className="flex flex-col items-start">
             <div data-hero-copy className="flex flex-wrap items-center gap-3">
-              <span className="rounded-full border border-border bg-surface px-4 py-2 text-xs font-semibold uppercase text-muted">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 {home.announcement || home.heroEyebrow}
               </span>
-              <span className="h-px w-10 bg-accent" />
-              <span className="text-sm text-muted">Available for remote projects</span>
+              <span aria-hidden="true" className="h-px w-10 bg-accent/70" />
+              <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                Crafted with intent
+              </span>
             </div>
 
-            <h1 className="mt-10 max-w-5xl font-heading text-4xl font-semibold leading-[1.04] sm:text-5xl md:text-6xl">
+            <h1 className="mt-8 max-w-3xl font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl md:text-6xl xl:text-7xl">
               {headlineLines.map((line, index) => (
-                <span key={line} className="block overflow-hidden pb-4">
+                <span key={line} className="block overflow-hidden pb-2">
                   <span
                     data-hero-line
                     className={`block will-change-transform ${
@@ -269,11 +239,9 @@ export function HomeExperience({ home }: HomeExperienceProps) {
                 </span>
               ))}
             </h1>
-          </div>
 
-          <div className="grid gap-10 pt-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
-            <div data-hero-copy>
-              <p className="max-w-2xl text-base leading-8 text-muted md:text-lg">
+            <div data-hero-copy className="mt-6 max-w-xl">
+              <p className="text-base leading-8 text-muted md:text-lg">
                 {home.heroSubtext}
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -294,27 +262,58 @@ export function HomeExperience({ home }: HomeExperienceProps) {
               </div>
             </div>
 
-            <div
-              data-hero-copy
-              className="grid gap-4 sm:grid-cols-3 lg:justify-self-end"
-            >
+            <div data-hero-copy className="mt-10 grid w-full max-w-xl grid-cols-3 gap-4 border-t border-border pt-5">
               {home.stats.map((stat) => (
-                <div
-                  key={stat.label}
-                  className="border-t border-border pt-5 text-left"
-                >
-                  <p className="font-heading text-3xl font-semibold text-accent md:text-4xl">
-                    <span data-counter-value={stat.value}>
-                      {stat.value}
-                    </span>
+                <div key={stat.label} className="text-left">
+                  <p className="font-heading text-2xl font-semibold text-accent md:text-3xl">
+                    <span data-counter-value={stat.value}>{stat.value}</span>
                   </p>
-                  <p className="mt-2 text-sm leading-6 text-muted">
+                  <p className="mt-2 text-xs leading-5 text-muted sm:text-sm sm:leading-6">
                     {stat.label}
                   </p>
                 </div>
               ))}
             </div>
           </div>
+
+          {spotlightProject ? (
+            <div data-hero-copy className="relative lg:pl-2">
+              <Link
+                href={`/portfolio/${spotlightProject.slug}`}
+                aria-label={`View ${spotlightProject.title} project`}
+                className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              >
+                <ProjectVisual
+                  title={spotlightProject.title}
+                  category={spotlightProject.category}
+                  accent={spotlightProject.accent}
+                  visual={spotlightProject.visual}
+                  imageUrl={spotlightProject.imageUrl}
+                  imageAlt={spotlightProject.imageAlt}
+                  imageWidth={spotlightProject.imageWidth}
+                  imageHeight={spotlightProject.imageHeight}
+                  priority
+                />
+              </Link>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
+                    Selected project
+                  </p>
+                  <p className="mt-1 font-heading text-lg font-semibold">
+                    {spotlightProject.title}
+                  </p>
+                </div>
+                <Link
+                  href={`/portfolio/${spotlightProject.slug}`}
+                  className="text-link-motion inline-flex min-h-11 items-center gap-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                >
+                  View project
+                  <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
+            </div>
+          ) : null}
         </div>
       </section>
 
@@ -530,56 +529,6 @@ export function HomeExperience({ home }: HomeExperienceProps) {
         </div>
       </section>
 
-      {activeQuote ? (
-        <section className="relative overflow-hidden border-t border-border px-6 py-24 sm:px-10 md:py-32 lg:px-14">
-          <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
-            <div data-home-reveal>
-              <p className="text-sm font-semibold text-accent">Testimonials</p>
-              <h2 className="mt-4 font-heading text-3xl font-semibold leading-tight">
-                Early proof points for the kind of client experience I want
-                Cre8iq to stand for.
-              </h2>
-            </div>
-            <div
-              data-home-reveal
-              className="cre8iq-glass-card rounded-lg p-7 sm:p-10"
-            >
-              <div ref={testimonialRef}>
-                <Quote aria-hidden="true" className="mb-6 h-9 w-9 text-accent" />
-                <blockquote className="font-heading text-2xl leading-tight text-foreground sm:text-3xl">
-                  &ldquo;{activeQuote.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-8">
-                  <p className="text-lg font-semibold text-foreground">
-                    {activeQuote.name}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">
-                    {activeQuote.role}
-                  </p>
-                </figcaption>
-              </div>
-
-              {home.featuredTestimonials.length > 1 ? (
-                <div className="mt-8 flex gap-3">
-                  {home.featuredTestimonials.map((testimonial, index) => (
-                    <button
-                      key={testimonial.name}
-                      type="button"
-                      aria-label={`Show testimonial from ${testimonial.name}`}
-                      onClick={() => setActiveTestimonial(index)}
-                      className={`h-2.5 rounded-full transition-all duration-300 ${
-                        activeTestimonial === index
-                          ? "w-8 bg-accent"
-                          : "w-2.5 bg-surface-strong hover:bg-accent"
-                      }`}
-                    />
-                  ))}
-                </div>
-              ) : null}
-            </div>
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

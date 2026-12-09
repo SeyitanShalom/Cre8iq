@@ -7,6 +7,7 @@ type ProjectVisualProps = {
   category: string;
   accent: string;
   compact?: boolean;
+  imageCover?: boolean;
   imageAlt?: string;
   imageUrl?: string;
   imageWidth?: number;
@@ -20,6 +21,7 @@ export function ProjectVisual({
   category,
   accent,
   compact = false,
+  imageCover = false,
   imageAlt,
   imageUrl,
   imageWidth,
@@ -29,27 +31,40 @@ export function ProjectVisual({
 }: ProjectVisualProps) {
   return (
     <div
-      className={`group relative overflow-hidden rounded-lg border border-border bg-deep-navy text-pure-white ${
+      className={`group relative overflow-hidden ${imageCover ? "rounded-none border-0" : "rounded-lg border border-border"} bg-deep-navy text-pure-white ${
         imageUrl ? "" : compact ? "min-h-56" : "min-h-[26rem]"
       }`}
       style={{ "--project-accent": accent } as CSSProperties}
     >
       {imageUrl ? (
         <div className="mockup-surface mockup-surface--image relative w-full">
-          <Image
-            src={imageUrl}
-            alt={imageAlt || title}
-            width={imageWidth ?? 1920}
-            height={imageHeight ?? 1080}
-            priority={priority}
-            quality={85}
-            sizes={
-              compact
-                ? "(min-width: 1024px) 38vw, 100vw"
-                : "(min-width: 1024px) 50vw, 100vw"
-            }
-            className="block h-auto w-full"
-          />
+          {imageCover ? (
+            <Image
+              src={imageUrl}
+              alt={imageAlt || title}
+              width={imageWidth ?? 1920}
+              height={imageHeight ?? 1080}
+              priority={priority}
+              quality={85}
+              sizes="(min-width: 1280px) 360px, (min-width: 768px) 45vw, 100vw"
+              className="block h-auto w-full object-contain"
+            />
+          ) : (
+            <Image
+              src={imageUrl}
+              alt={imageAlt || title}
+              width={imageWidth ?? 1920}
+              height={imageHeight ?? 1080}
+              priority={priority}
+              quality={85}
+              sizes={
+                compact
+                  ? "(min-width: 1024px) 38vw, 100vw"
+                  : "(min-width: 1024px) 50vw, 100vw"
+              }
+              className="block h-auto w-full"
+            />
+          )}
         </div>
       ) : (
         <>
