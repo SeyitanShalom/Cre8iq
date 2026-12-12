@@ -321,7 +321,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
       >
         <div className="relative z-10 mx-auto max-w-6xl text-center">
           <p className="mb-12 text-xs font-semibold uppercase text-muted">
-            Manifesto
+            Creative Point of View
           </p>
           <p className="cre8iq-word-idle flex flex-wrap justify-center gap-x-3 gap-y-3 font-heading text-2xl leading-tight sm:text-3xl md:text-4xl">
             {manifestoWords.map((word, index) => (
