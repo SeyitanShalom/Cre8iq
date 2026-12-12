@@ -58,6 +58,10 @@ export const tools = [
   "Tailwind CSS",
   "Local content files",
   "GSAP",
+  "GitHub",
+  "Framer Motion",
+  "TypeScript",
+  "Node.js",
 ];
 
 export const services: SiteService[] = [

@@ -29,7 +29,7 @@ export type HomePageContent = {
 };
 
 const homeText = {
-  heroEyebrow: "Brand, product & web design",
+  heroEyebrow: "Brand & Product Design, Web Development",
   heroHeadline: "Thoughtful design. Functional digital experiences.",
   heroSubtext:
     "Cre8iq brings intentional visual design and practical technology together to make brands, products, and websites feel clearer, more distinctive, and ready to work.",
