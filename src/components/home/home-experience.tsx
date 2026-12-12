@@ -220,9 +220,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 {home.announcement || home.heroEyebrow}
               </span>
-              <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-                Lagos, Nigeria
-              </span>
+              
             </div>
 
             <h1 className="mt-8 max-w-3xl font-heading text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl md:text-6xl xl:text-7xl">
@@ -407,7 +405,7 @@ export function HomeExperience({ home }: HomeExperienceProps) {
                   key={service.slug}
                   href={`/services/${service.slug}`}
                   data-home-reveal
-                  className="cre8iq-glass-card group relative min-h-80 rounded-lg p-6 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  className="cre8iq-glass-card group relative min-h-0 rounded-lg p-6 transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:min-h-80"
                 >
                   <div className="relative z-10 flex h-full flex-col justify-between">
                     <div>
@@ -544,10 +542,13 @@ function WorkRow({
     <Link
       href={`/portfolio/${project.slug}`}
       data-cursor="interactive"
-      className="group relative grid gap-4 overflow-hidden border-b border-border py-7 transition-colors duration-500 hover:bg-surface md:grid-cols-[4rem_1fr_0.7fr_4rem] md:items-center md:px-4"
+      className="group relative grid min-h-56 gap-4 overflow-hidden border-b border-border py-7 transition-colors duration-500 hover:bg-surface md:grid-cols-[4rem_1fr_0.7fr_4rem] md:items-center md:px-4"
     >
       <div className="absolute inset-0 translate-y-full bg-gradient-to-r from-gradient-teal/0 via-gradient-teal/10 to-gradient-teal/0 transition-transform duration-500 group-hover:translate-y-0" />
-      <span className="relative z-10 text-sm font-semibold text-muted transition-colors duration-500 group-hover:text-foreground">
+      <span aria-hidden="true" className="pointer-events-none absolute -left-2 top-1/2 z-0 -translate-y-1/2 font-heading text-[9rem] font-bold leading-none text-foreground/[0.07] transition-colors duration-500 group-hover:text-accent/[0.12] md:-left-3">
+        {String(index + 1).padStart(2, "0")}
+      </span>
+      <span aria-hidden="true" className="relative z-10 hidden text-sm font-semibold text-muted md:block">
         {String(index + 1).padStart(2, "0")}
       </span>
       <h3 className="relative z-10 font-heading text-2xl font-semibold text-foreground transition-all duration-500 group-hover:translate-x-3 group-hover:text-accent md:text-4xl">

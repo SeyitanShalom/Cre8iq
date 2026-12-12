@@ -76,7 +76,7 @@ export function CtaBand({
       <div className="cta-panel relative z-10 mx-auto grid w-full max-w-7xl gap-10 px-7 py-12 sm:px-10 sm:py-14 lg:grid-cols-[1fr_auto] lg:items-center lg:px-14">
         <div data-cta-reveal className="max-w-3xl">
           <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent">
-            <span aria-hidden="true" className="h-px w-7 bg-accent" />
+            {/* <span aria-hidden="true" className="h-px w-7 bg-accent" /> */}
             {eyebrow}
           </p>
           <h2 className="mt-5 max-w-4xl font-heading text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">

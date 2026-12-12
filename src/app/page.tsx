@@ -11,7 +11,7 @@ export default async function Home() {
 
       <CtaBand
         eyebrow="Ready when the idea is ready"
-        title="Let us turn the next brand, interface, or website into something sharper."
+        title="Let us turn your next brand, interface, or website into something sharper."
         description="Send the project goal, timeline, and what you already have. I will help you shape the next step with clarity."
         primaryHref="/contact"
         primaryLabel="Contact Cre8iq"
